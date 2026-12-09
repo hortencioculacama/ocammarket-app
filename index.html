@@ -126,8 +126,7 @@ section{padding:34px 16px}
 </section>
 
 <section class="two" id="ofertas"><div class="panel dark"><h2>🛍️ Quer comprar?</h2><p>Escolha o produto, envie o pedido à OCAM e receba acompanhamento até à entrega.</p><a class="btn" href="https://wa.me/244945887548?text=Ola%2C%20quero%20fazer%20uma%20encomenda%20na%20OCAM%20MARKET">Fazer uma encomenda</a></div>
-<div class="panel"><h2>🤝 É fornecedor?</h2><p>Apresente a sua empresa através do formulário de candidatura.</p><a class="btn" href="#fornecedores">Candidatar-me como fornecedor</a></div></section>
-<section id="como"><div class="head"><h2>Como funciona?</h2><p>A OCAM acompanha cada pedido do início à entrega.</p></div><div class="steps"><div class="step"><b>01 · Escolha</b>O cliente encontra o produto.</div><div class="step"><b>02 · Encomenda</b>Envia o pedido à OCAM.</div><div class="step"><b>03 · Confirmação</b>A OCAM confirma stock, preço e condições.</div><div class="step"><b>04 · Entrega</b>A OCAM coordena a entrega e informa o cliente.</div></div></section>
+<div class="panel"><h2>🤝 É fornecedor?</h2><p>Apresente a sua empresa através do formulário de candidatura.</p><a class="btn" href="#fornecedores">Candidatar-me como fornecedor</a></div></section><section id="como"><div class="head"><h2>Como funciona?</h2><p>A OCAM acompanha cada pedido do início à entrega.</p></div><div class="steps"><div class="step"><b>01 · Escolha</b>O cliente encontra o produto.</div><div class="step"><b>02 · Encomenda</b>Envia o pedido à OCAM.</div><div class="step"><b>03 · Confirmação</b>A OCAM confirma stock, preço e condições.</div><div class="step"><b>04 · Entrega</b>A OCAM coordena a entrega e informa o cliente.</div></div></section>
 
 <section id="area-fornecedor" style="background:#f8faff"><div class="head"><h2>Área do Fornecedor</h2><p>Entre para consultar a sua candidatura e, quando aprovado, cadastrar produtos para análise da OCAM.</p></div><div class="panel" id="supplierLoginBox" style="max-width:520px;margin:auto"><form id="supplierLoginForm"><label for="supplierLoginEmail">E-mail utilizado no cadastro</label><input id="supplierLoginEmail" type="email" autocomplete="username" required style="display:block;width:100%;padding:13px;margin:8px 0 14px;border:1px solid #ccd6e5;border-radius:8px"><label for="supplierLoginPassword">Palavra-passe</label><input id="supplierLoginPassword" type="password" autocomplete="current-password" required style="display:block;width:100%;padding:13px;margin:8px 0 14px;border:1px solid #ccd6e5;border-radius:8px"><button class="btn" type="submit">Entrar na área do fornecedor</button></form><p id="supplierLoginMessage" role="status" aria-live="polite"></p></div><div class="panel" id="supplierPortalPanel" style="display:none;max-width:760px;margin:18px auto"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><h3>O meu cadastro</h3><p id="supplierPortalEmail" class="muted"></p></div><button class="btn" id="supplierLogout" type="button">Terminar sessão</button></div><div id="supplierPortalDetails"></div>
 <div id="supplierProductsArea" style="display:none;margin-top:24px;border-top:1px solid #e4eaf3;padding-top:20px">
@@ -372,8 +371,7 @@ section{padding:34px 16px}
         return;
       }
     }
-    const payload = {
-      supplier_id: currentSupplier.id,
+    const payload = { supplier_id: currentSupplier.id,
       category_id: document.getElementById('productCategory').value,
       name: document.getElementById('productName').value.trim(),
       description: document.getElementById('productDescription').value.trim(),
@@ -540,16 +538,9 @@ section{padding:34px 16px}
       p_address: app.address,
       p_description: app.description
     });
-    if (!error) {
-      localStorage.removeItem('ocam_supplier_application');
-      say(supplierSignupMessage, 'Candidatura enviada com sucesso após confirmação do e-mail. Aguarde a análise da OCAM.');
-    } else {
-      say(supplierSignupMessage, 'Não foi possível concluir a candidatura: ' + error.message, true);
-    }
-  }
-
-
-  function say(el, message, error=false) {
+    if (error) { say(supplierLoginMessage, 'Não foi possível concluir a candidatura: ' + error.message, true); return; }
+    localStorage.removeItem('ocam_supplier_application');
+  }  function say(el, message, error=false) {
     el.textContent = message;
     el.style.color = error ? '#b42318' : '#176b3a';
   }
@@ -682,22 +673,224 @@ section{padding:34px 16px}
 })();
 </script>
 
+<!-- Carrinho de compras OCAM MARKET -->
 <script>
-// Registo PWA: mantém a navegação online como prioridade e não guarda dados privados.
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('PWA:', err)));
-}
-let ocamInstallPrompt = null;
-const installButton = document.getElementById('installApp');
-window.addEventListener('beforeinstallprompt', (event) => {
-  event.preventDefault(); ocamInstallPrompt = event; installButton.style.display = 'inline-block';
-});
-installButton?.addEventListener('click', async () => {
-  if (!ocamInstallPrompt) { alert('No iPhone: abra este site no Safari, toque em Partilhar e escolha “Adicionar ao ecrã principal”.'); return; }
-  ocamInstallPrompt.prompt(); await ocamInstallPrompt.userChoice; ocamInstallPrompt = null; installButton.style.display = 'none';
-});
-if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone) {
-  installButton.style.display = 'inline-block';
-}
+(function () {
+  const CART_KEY = 'ocam_market_cart_v1';
+  const WHATSAPP = '244945887548';
+  let cart = [];
+
+  try {
+    cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    if (!Array.isArray(cart)) cart = [];
+  } catch (_) {
+    cart = [];
+  }
+
+  const money = n => Number(n || 0).toLocaleString('pt-PT') + ' Kz';
+  const save = () => localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  const safe = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #ocamCartButton{position:fixed;right:16px;bottom:82px;z-index:9998;border:0;border-radius:30px;padding:14px 19px;background:#d6ad55;color:#111827;font-weight:800;box-shadow:0 5px 20px #0003}
+    #ocamCartPanel{display:none;position:fixed;inset:0;z-index:9999;background:#0008;align-items:center;justify-content:center;padding:12px}
+    #ocamCartBox{background:white;color:#172033;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px;padding:20px}
+    #ocamCartBox input,#ocamCartBox select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccd6e5;border-radius:8px}
+    .ocamCartLine{border-bottom:1px solid #e5eaf1;padding:12px 0}
+    .ocamCartLine button{padding:5px 10px;margin:4px;border:1px solid #ccd6e5;border-radius:6px;background:#f3f5f8}
+    .ocamCartAction{border:0;border-radius:8px;padding:12px 16px;background:#d6ad55;color:#111827;font-weight:800;margin:5px 4px 5px 0}
+  `;
+  document.head.appendChild(style);
+
+  const cartButton = document.createElement('button');
+  cartButton.id = 'ocamCartButton';
+  cartButton.type = 'button';
+  cartButton.textContent = '🛒 Carrinho (0)';
+  document.body.appendChild(cartButton);
+
+  const panel = document.createElement('div');
+  panel.id = 'ocamCartPanel';
+  panel.innerHTML = `
+    <div id="ocamCartBox">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <h2 style="margin:0">O meu carrinho</h2>
+        <button type="button" id="ocamCartClose" class="ocamCartAction">Fechar ✕</button>
+      </div>
+      <div id="ocamCartItems"></div>
+      <h3 id="ocamCartTotal">Total: 0 Kz</h3>
+      <hr style="border:0;border-top:1px solid #e5eaf1;margin:16px 0">
+      <h3>Dados para a encomenda</h3>
+      <form id="ocamCheckoutForm">
+        <label>Nome completo</label>
+        <input id="ocamCustomerName" required maxlength="100" placeholder="O seu nome">
+        <label>Telefone</label>
+        <input id="ocamCustomerPhone" required maxlength="30" placeholder="+244...">
+        <label>Local de entrega</label>
+        <input id="ocamCustomerAddress" required maxlength="250" placeholder="Bairro, rua e referência">
+        <label>Método de pagamento preferido</label>
+        <select id="ocamPaymentMethod" required>
+          <option value="">Seleccione</option>
+          <option>Transferência bancária — confirmar dados com a OCAM</option>
+          <option>Multicaixa Express — confirmação com a OCAM</option>
+          <option>Pagamento na entrega — sujeito a confirmação</option>
+        </select>
+        <p style="font-size:13px;color:#596579">A encomenda será enviada à OCAM pelo WhatsApp. Preço, disponibilidade, entrega e pagamento serão confirmados antes da conclusão. O envio desta mensagem não significa que o pagamento foi efectuado.</p>
+        <button class="ocamCartAction" type="submit">Enviar encomenda pelo WhatsApp</button>
+      </form>
+    </div>`;
+  document.body.appendChild(panel);
+
+  function renderCart() {
+    cartButton.textContent = `🛒 Carrinho (${cart.reduce((sum,item) => sum + item.qty, 0)})`;
+    const items = document.getElementById('ocamCartItems');
+    if (!cart.length) {
+      items.innerHTML = '<p>O carrinho está vazio. Escolha os produtos que pretende comprar.</p>';
+    } else {
+      items.innerHTML = cart.map((item,index) => `
+        <div class="ocamCartLine">
+          <b>${safe(item.name)}</b>
+          <div>${money(item.price)} × ${item.qty}</div>
+          <div>
+            <button type="button" data-cart-action="minus" data-index="${index}">−</button>
+            <button type="button" data-cart-action="plus" data-index="${index}">+</button>
+            <button type="button" data-cart-action="remove" data-index="${index}">Remover</button>
+          </div>
+          <b>Subtotal: ${money(item.price * item.qty)}</b>
+        </div>`).join('');
+    }
+    const total = cart.reduce((sum,item) => sum + item.price * item.qty, 0);
+    document.getElementById('ocamCartTotal').textContent = 'Total: ' + money(total);
+    save();
+  }
+
+  function addProduct(button) {
+    const card = button.closest('.card');
+    if (!card) return;
+    const name = card.querySelector('h3')?.textContent.trim();
+    const priceText = card.querySelector('.price')?.textContent || '';
+    const stockText = card.querySelector('.muted')?.textContent || '';
+    const price = Number(priceText.replace(/[^\d,.-]/g,'').replace(/\./g,'').replace(',','.'));
+    const stock = Number(stockText.replace(/[^\d]/g,''));
+    if (!name || !Number.isFinite(price) || price <= 0 || !Number.isFinite(stock) || stock < 1) {
+      alert('Não foi possível identificar o preço ou o stock deste produto. Contacte a OCAM.');
+      return;
+    }
+    const existing = cart.find(item => item.name === name);
+    if (existing) {
+      if (existing.qty >= stock) {
+        alert('A quantidade seleccionada já atingiu o stock indicado.');
+        return;
+      }
+      existing.qty++;
+    } else {
+      cart.push({name,price,stock,qty:1});
+    }
+    renderCart();
+    cartButton.textContent = '✓ Adicionado — ' + cart.reduce((sum,item) => sum + item.qty,0) + ' no carrinho';
+  }
+
+  function addButtons() {
+    document.querySelectorAll('#grid .card').forEach(card => {
+      if (card.querySelector('.ocamAddToCart')) return;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'ocamCartAction ocamAddToCart';
+      button.textContent = 'Adicionar ao carrinho';
+      button.addEventListener('click', () => addProduct(button));
+      card.appendChild(button);
+    });
+  }
+
+  cartButton.addEventListener('click', () => {
+    renderCart();
+    panel.style.display = 'flex';
+  });
+  document.getElementById('ocamCartClose').addEventListener('click', () => panel.style.display = 'none');
+  panel.addEventListener('click', event => {
+    if (event.target === panel) panel.style.display = 'none';
+  });
+
+  document.getElementById('ocamCartItems').addEventListener('click', event => {
+    const button = event.target.closest('button[data-cart-action]');
+    if (!button) return;
+    const index = Number(button.dataset.index);
+    const item = cart[index];
+    if (!item) return;
+    if (button.dataset.cartAction === 'plus') {
+      if (item.qty < item.stock) item.qty++;
+      else alert('Não existe stock adicional indicado para este produto.');
+    }
+    if (button.dataset.cartAction === 'minus') item.qty--;
+    if (button.dataset.cartAction === 'remove' || item.qty <= 0) cart.splice(index,1);
+    renderCart();
+  });
+
+  document.getElementById('ocamCheckoutForm').addEventListener('submit', event => {
+    event.preventDefault();
+    if (!cart.length) {
+      alert('Adicione pelo menos um produto ao carrinho.');
+      return;
+    }
+    const name = document.getElementById('ocamCustomerName').value.trim();
+    const phone = document.getElementById('ocamCustomerPhone').value.trim();
+    const address = document.getElementById('ocamCustomerAddress').value.trim();
+    const payment = document.getElementById('ocamPaymentMethod').value;
+    const total = cart.reduce((sum,item) => sum + item.price * item.qty, 0);
+    const lines = cart.map(item => `- ${item.name} | ${item.qty} x ${money(item.price)} = ${money(item.price * item.qty)}`);
+    const message = [
+      'Olá, OCAM MARKET! Quero fazer esta encomenda:',
+      '',
+      ...lines,
+      '',
+      'TOTAL INDICATIVO: ' + money(total),
+      '',
+      'CLIENTE: ' + name,
+      'TELEFONE: ' + phone,
+      'LOCAL DE ENTREGA: ' + address,
+      'PAGAMENTO PREFERIDO: ' + payment,
+      '',
+      'Aguardo confirmação de disponibilidade, preço final, entrega e instruções de pagamento.'
+    ].join('\n');
+    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message), '_blank');
+  });
+
+  const grid = document.getElementById('grid');
+  if (grid) {
+    new MutationObserver(addButtons).observe(grid,{childList:true,subtree:true});
+    addButtons();
+  }
+  renderCart();
+})();
 </script>
-</body></html>
+
+<script>
+  // Registo PWA: mantém a navegação online como prioridade e não guarda dados privados.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('PWA:', err)));
+  }
+  let ocamInstallPrompt = null;
+  const installButton = document.getElementById('installApp');
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    ocamInstallPrompt = event;
+    if (installButton) installButton.style.display = 'inline-block';
+  });
+  installButton?.addEventListener('click', async () => {
+    if (!ocamInstallPrompt) {
+      alert('No iPhone: abra este site no Safari, toque em Partilhar e escolha “Adicionar ao ecrã principal”.');
+      return;
+    }
+    ocamInstallPrompt.prompt();
+    await ocamInstallPrompt.userChoice;
+    ocamInstallPrompt = null;
+    installButton.style.display = 'none';
+  });
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone && installButton) {
+    installButton.style.display = 'inline-block';
+  }
+</script>
+</body>
+</html>
