@@ -1,185 +1,307 @@
-<!doctype html>
-<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OCAM MARKET | O mercado de todos</title>
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071d49">
 <meta name="description" content="OCAM MARKET — O mercado de todos, com a confiança da OCAM.">
+<title>OCAM MARKET | O mercado de todos</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/icon-192.svg">
-<style>
-  /* OCAM MARKET — nova experiência visual */
-:root{--navy:#081b3d;--blue:#174ea6;--gold:#f5b800;--ink:#14233d;--bg:#f5f7fb;--white:#fff;--muted:#718096;--border:#e7ebf2;--shadow:0 12px 34px rgba(15,35,70,.08)}
-body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#fff;color:var(--ink)}
-.top{padding:9px clamp(16px,5vw,72px);font-size:12px;background:#061633}
-header{position:sticky;top:0;z-index:30;padding:15px clamp(16px,5vw,72px);gap:16px;box-shadow:0 5px 22px rgba(7,29,73,.06);flex-wrap:nowrap}
-.logo{font-size:27px;line-height:1;letter-spacing:-1px;white-space:nowrap}
-.logo span{font-size:11px;letter-spacing:5px;margin-top:5px}
-.tag{font-style:normal;font-size:11px;line-height:1.45;color:#66748a;min-width:130px}
-.search{max-width:none;min-width:160px;background:#f4f6fa;border:1px solid #e6eaf1;border-radius:12px;padding:4px}
-.search input{background:transparent;border:0;border-radius:9px 0 0 9px;padding:12px 14px}
-.search button{border-radius:9px;padding:0 18px}
-header>a:not(.logo){font-size:11px;white-space:nowrap}
-nav{padding:0 clamp(16px,5vw,72px);gap:28px;background:#fff;color:#263650;border-bottom:1px solid var(--border)}
-nav a{padding:15px 0;font-size:13px}
-nav a:hover{color:var(--blue)}
-nav .cta{margin-left:auto;background:var(--navy);color:#fff;padding:11px 17px;border-radius:9px}
-.hero{position:relative;overflow:hidden;margin:26px auto 0;width:calc(100% - 2 * clamp(16px,5vw,72px));max-width:1440px;min-height:390px;padding:clamp(32px,6vw,76px);border-radius:24px;background:radial-gradient(circle at 82% 25%,rgba(255,196,0,.2),transparent 25%),linear-gradient(115deg,#071a3b 0%,#103c82 65%,#0b2858 100%);grid-template-columns:1.15fr .85fr}
-.hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:8%;top:8%;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)}
-h1{font-size:clamp(34px,5vw,60px);letter-spacing:-1.8px;line-height:1.02}
-h1 span{color:#ffd45a}
-.hero p{font-size:16px;color:#e1e9f7;max-width:520px}
-.hero-art{position:relative;z-index:1;font-size:clamp(80px,11vw,140px);filter:drop-shadow(0 18px 20px rgba(0,0,0,.2))}
-.btn{border-radius:10px;padding:13px 20px;transition:.2s;box-shadow:0 7px 16px rgba(245,184,0,.18)}
-.trust{gap:12px 22px;color:#e5edf9}
-section{padding:48px clamp(16px,5vw,72px)}
-.head{margin-bottom:25px}
-.head h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.6px}
-.head p{font-size:14px;margin-top:7px}
-.cats{grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
-.cat{border-radius:15px;padding:22px 12px;box-shadow:0 5px 18px rgba(15,35,70,.045);font-size:13px;min-height:112px}
-.cat i{font-size:31px;margin-bottom:12px}
-.cat:hover{box-shadow:var(--shadow);border-color:#f2c64d}
-.products{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.card{border-radius:16px;padding:15px;box-shadow:0 5px 20px rgba(15,35,70,.05);transition:transform .2s,box-shadow .2s}
-.products .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.pic{border-radius:12px;background:#f3f5f9;padding:14px;min-height:160px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.pic img{width:100%;height:160px;object-fit:contain}
-.card h3,.card h4{font-size:15px;line-height:1.35}
-.price{font-size:17px;color:#123f91}
-.two{gap:20px}
-.panel,.step{border-radius:18px;box-shadow:0 7px 24px rgba(15,35,70,.05)}
-.panel.dark{background:linear-gradient(135deg,#081b3d,#174ea6)}
-.steps{gap:14px}
-.step{font-size:14px;line-height:1.55}
-.step b{font-size:17px;color:#174ea6}
-#fornecedores .panel,#area-fornecedor .panel{border-radius:18px}
-#area-fornecedor{background:#f5f7fb!important}
-input,select,textarea{border-radius:10px!important;border-color:#dce3ed!important}
-input:focus,select:focus,textarea:focus{outline:3px solid rgba(23,78,166,.12);border-color:var(--blue)!important}
-footer{background:#061633;padding:45px clamp(16px,5vw,72px) 22px}
-.float{border-radius:12px;padding:13px 17px}
-@media(max-width:900px){header{flex-wrap:wrap}header .tag{display:none}.search{order:3;flex-basis:100%;max-width:none}nav{gap:18px}.hero{grid-template-columns:1fr .65fr}.cats{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:600px){
-.top{font-size:10px;gap:5px}
-header{padding:12px 16px;gap:10px}
-.logo{font-size:23px}
-header>a:not(.logo){font-size:10px}
-.search{order:5;flex-basis:100%}
-nav{overflow-x:auto;flex-wrap:nowrap;gap:19px;padding:0 16px;white-space:nowrap}
-nav a{font-size:12px;padding:13px 0}
-nav .cta{margin-left:0}
-.hero{width:calc(100% - 24px);margin-top:12px;min-height:0;padding:30px 23px;border-radius:19px;grid-template-columns:1fr}
-.hero-art{display:block;font-size:65px;margin-top:15px}
-.hero:after{width:180px;height:180px;right:-40px;top:35%}
-h1{font-size:36px}
-.hero p{font-size:14px}
-.trust{font-size:11px;gap:9px 13px}
-section{padding:34px 16px}
-.cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.cat{min-height:100px;padding:17px 9px;font-size:12px}
-.cat i{font-size:28px}
-.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.card{padding:10px;border-radius:13px}
-.pic{min-height:125px;padding:9px}
-.pic img{height:125px}
-.card h3,.card h4{font-size:13px}
-.price{font-size:15px}
-.two,.foot{grid-template-columns:1fr}
-.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.step{padding:15px;font-size:12px}
-#fornecedores .panel,#area-fornecedor .panel{padding:17px}
-.float{right:12px;bottom:12px;font-size:12px}
-  }
 
-</style></head><body>
-<div class="top"><span>📍 <b>Saurimo, Lunda Sul</b> · expansão nacional</span><span>☎ Apoio ao cliente: <b>+244 945 887 548</b></span></div>
-<header><a class="logo" href="#">🛒 OCAM<span>MARKET</span></a><div class="tag">O mercado de todos,<br>com a confiança da OCAM.</div>
-<form class="search" onsubmit="pesquisar(event)"><input id="q" placeholder="Pesquisar produtos ou categorias..."><button>⌕</button></form><button id="installApp" class="btn" type="button" style="display:none;padding:10px 16px;border:0;cursor:pointer">Instalar aplicação</button><a href="#fornecedores"><b>SEJA FORNECEDOR</b></a><a href="#area-fornecedor"><b>ÁREA DO FORNECEDOR</b></a><a href="#admin" id="adminEntry" style="font-size:13px;color:#10439a;font-weight:bold">Área administrativa</a></header>
-<nav><a href="#categorias">☰ Categorias</a><a href="#inicio">Início</a><a href="#produtos">Produtos</a><a href="#ofertas">Ofertas</a><a href="#como">Como funciona</a><a href="#sobre">Sobre a OCAM</a><a class="cta" href="https://wa.me/244945887548">Fale connosco ↗</a></nav>
+<style>
+:root {
+  --navy:#081b3d;
+  --blue:#174ea6;
+  --gold:#f5b800;
+  --ink:#14233d;
+  --bg:#f5f7fb;
+  --white:#fff;
+  --muted:#718096;
+  --border:#e7ebf2;
+  --shadow:0 12px 34px rgba(15,35,70,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 5%;background:#061633;color:white;font-size:12px}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:15px 5%;background:white;box-shadow:0 5px 22px rgba(7,29,73,.06)}
+.logo{font-size:27px;font-weight:900;color:var(--navy);white-space:nowrap}
+.logo span{display:block;font-size:11px;letter-spacing:5px;color:var(--gold)}
+.tag{font-size:11px;color:#66748a}
+.search{display:flex;flex:1;max-width:500px;min-width:180px;background:#f4f6fa;border:1px solid #e6eaf1;border-radius:12px;padding:4px}
+.search input{flex:1;min-width:0;border:0;background:transparent;padding:12px;outline:none}
+.search button{border:0;border-radius:9px;background:var(--navy);color:white;padding:0 18px}
+header>a:not(.logo){font-size:11px;font-weight:bold}
+nav{display:flex;align-items:center;gap:25px;flex-wrap:wrap;padding:0 5%;border-bottom:1px solid var(--border);background:white}
+nav a{padding:15px 0;font-size:13px}
+nav .cta{margin-left:auto;background:var(--navy);color:white;padding:11px 17px;border-radius:9px}
+.btn{display:inline-block;border:0;border-radius:10px;background:var(--gold);color:#111827;font-weight:800;padding:13px 20px;margin:5px 0}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:20px;position:relative;overflow:hidden;margin:26px auto 0;width:90%;max-width:1440px;min-height:390px;padding:6%;border-radius:24px;background:linear-gradient(115deg,#071a3b,#103c82 65%,#0b2858);color:white}
+.hero h1{font-size:clamp(34px,5vw,60px);line-height:1.05}
+.hero h1 span{color:#ffd45a}
+.hero p{font-size:16px;color:#e1e9f7;max-width:520px}
+.hero-art{text-align:center;font-size:120px}
+.hero-art span{display:block;font-size:22px;color:#ffca22}
+.trust{display:flex;gap:15px;flex-wrap:wrap;margin-top:20px;font-size:12px}
+section{padding:48px 5%}
+.head{margin-bottom:25px}
+.head h2{font-size:28px;margin-bottom:7px}
+.head p,.muted{color:var(--muted);font-size:14px}
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.cat{display:block;text-align:center;border:1px solid var(--border);border-radius:15px;padding:22px 12px;box-shadow:0 5px 18px rgba(15,35,70,.045);font-size:13px}
+.cat i{display:block;font-style:normal;font-size:31px;margin-bottom:12px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card,.panel,.step{border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 7px 24px rgba(15,35,70,.05);background:white}
+.card h3{font-size:15px}
+.pic{min-height:150px;display:flex;align-items:center;justify-content:center;background:#f3f5f9;border-radius:12px;font-size:50px}
+.price{font-size:18px;font-weight:900;color:#123f91}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel.dark{background:linear-gradient(135deg,#081b3d,#174ea6);color:white}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{font-size:14px;line-height:1.6}
+.step b{display:block;font-size:17px;color:var(--blue)}
+label{display:block;font-size:13px;font-weight:700;margin-top:8px}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #dce3ed;border-radius:10px}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(23,78,166,.12);border-color:var(--blue)}
+footer{background:#061633;color:white;padding:45px 5% 22px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
+.copy{text-align:center;border-top:1px solid #ffffff22;margin-top:30px;padding-top:20px;font-size:12px}
+.float{position:fixed;right:18px;bottom:18px;z-index:50;background:#20b85a;color:white;padding:13px 17px;border-radius:12px;font-weight:bold}
+@media(max-width:900px){
+ .cats{grid-template-columns:repeat(3,1fr)}
+ .products{grid-template-columns:repeat(2,1fr)}
+ .steps{grid-template-columns:repeat(2,1fr)}
+ header .tag{display:none}
+}
+@media(max-width:600px){
+ .top{font-size:10px}
+ header{padding:12px 16px}
+ .logo{font-size:23px}
+ .search{order:5;flex-basis:100%;max-width:none}
+ nav{overflow-x:auto;flex-wrap:nowrap;gap:19px;padding:0 16px;white-space:nowrap}
+ nav .cta{margin-left:0}
+ .hero{width:calc(100% - 24px);margin-top:12px;padding:28px 22px;grid-template-columns:1fr}
+ .hero h1{font-size:36px}
+ .hero-art{font-size:65px}
+ section{padding:34px 16px}
+ .cats{grid-template-columns:repeat(2,1fr);gap:10px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{padding:10px}
+ .two,.foot{grid-template-columns:1fr}
+ .steps{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+
+<body>
+<div class="top">
+  <span>📍 <b>Saurimo, Lunda Sul</b> · Expansão nacional</span>
+  <span>☎ Apoio ao cliente: <b>+244 945 887 548</b></span>
+</div>
+
+<header>
+  <a class="logo" href="#">🛒 OCAM<span>MARKET</span></a>
+  <div class="tag">O mercado de todos,<br>com a confiança da OCAM.</div>
+  <form class="search" onsubmit="pesquisar(event)">
+    <input id="q" placeholder="Pesquisar produtos ou categorias...">
+    <button type="submit">⌕</button>
+  </form>
+  <button id="installApp" class="btn" type="button" style="display:none">Instalar aplicação</button>
+  <a href="#fornecedores">SEJA FORNECEDOR</a>
+  <a href="#area-fornecedor">ÁREA DO FORNECEDOR</a>
+  <a href="#admin">ÁREA ADMINISTRATIVA</a>
+</header>
+
+<nav>
+  <a href="#categorias">☰ Categorias</a>
+  <a href="#inicio">Início</a>
+  <a href="#produtos">Produtos</a>
+  <a href="#ofertas">Ofertas</a>
+  <a href="#como">Como funciona</a>
+  <a href="#sobre">Sobre a OCAM</a>
+  <a class="cta" href="https://wa.me/244945887548">Fale connosco ↗</a>
+</nav>
+
 <main>
-<section class="hero" id="inicio"><div><h1>OCAM MARKET<br><span>Compra, vende e economiza!</span></h1><p>Tudo o que procura, num só lugar, com fornecedores aprovados e acompanhamento da OCAM.</p><a class="btn" href="#categorias">Explorar categorias →</a><div class="trust"><span>✓ Fornecedores aprovados</span><span>✓ Apoio ao cliente</span><span>✓ Entregas coordenadas</span></div></div><div class="hero-art">🛍️<br><span style="font-size:20px;color:#ffca22">O seu mercado online</span><br><span style="font-size:25px">na Lunda Sul</span></div></section>
-<section id="categorias"><div class="head"><h2>Explore as categorias</h2><p>Encontre o que precisa em diferentes áreas.</p></div><div class="cats">
-<a class="cat" href="#produtos"><i>📱</i>Telemóveis e tecnologia</a><a class="cat" href="#produtos"><i>📺</i>Eletrodomésticos</a><a class="cat" href="#produtos"><i>👕</i>Moda e acessórios</a><a class="cat" href="#produtos"><i>🛠️</i>Construção e ferramentas</a><a class="cat" href="#produtos"><i>🥫</i>Alimentação e bebidas</a><a class="cat" href="#produtos"><i>🌾</i>Produtos agrícolas</a><a class="cat" href="#produtos"><i>🚗</i>Peças automóveis</a><a class="cat" href="#produtos"><i>🧴</i>Beleza e cuidados</a><a class="cat" href="#produtos"><i>🛋️</i>Casa e decoração</a><a class="cat" href="#produtos"><i>＋</i>Outras categorias</a></div></section>
-<section id="produtos"><div class="head"><h2>Produtos em destaque</h2><p>Produtos publicados após aprovação da OCAM.</p></div><div class="products" id="grid">
-<div class="muted" id="publicProductsMessage">A carregar produtos aprovados...</div>
-</div><p class="muted">Para confirmar disponibilidade e condições de entrega, contacte a OCAM.</p></section>
+<section class="hero" id="inicio">
+  <div>
+    <h1>OCAM MARKET<br><span>Compra, vende e economiza!</span></h1>
+    <p>Tudo o que procura, num só lugar, com fornecedores aprovados e acompanhamento da OCAM.</p>
+    <a class="btn" href="#categorias">Explorar categorias →</a>
+    <div class="trust">
+      <span>✓ Fornecedores aprovados</span>
+      <span>✓ Apoio ao cliente</span>
+      <span>✓ Entregas coordenadas</span>
+    </div>
+  </div>
+  <div class="hero-art">🛍️<span>O seu mercado online</span><span>na Lunda Sul</span></div>
+</section>
+
+<section id="categorias">
+  <div class="head">
+    <h2>Explore as categorias</h2>
+    <p>Encontre o que precisa em diferentes áreas.</p>
+  </div>
+  <div class="cats">
+    <a class="cat" href="#produtos"><i>📱</i>Telemóveis e tecnologia</a>
+    <a class="cat" href="#produtos"><i>📺</i>Eletrodomésticos</a>
+    <a class="cat" href="#produtos"><i>👕</i>Moda e acessórios</a>
+    <a class="cat" href="#produtos"><i>🛠️</i>Construção e ferramentas</a>
+    <a class="cat" href="#produtos"><i>🥫</i>Alimentação e bebidas</a>
+    <a class="cat" href="#produtos"><i>🌾</i>Produtos agrícolas</a>
+    <a class="cat" href="#produtos"><i>🚗</i>Peças automóveis</a>
+    <a class="cat" href="#produtos"><i>🧴</i>Beleza e cuidados</a>
+    <a class="cat" href="#produtos"><i>🛋️</i>Casa e decoração</a>
+    <a class="cat" href="#produtos"><i>＋</i>Outras categorias</a>
+  </div>
+</section>
+
+<section id="produtos">
+  <div class="head">
+    <h2>Produtos em destaque</h2>
+    <p>Produtos publicados após aprovação da OCAM.</p>
+  </div>
+  <div class="products" id="grid">
+    <div class="muted" id="publicProductsMessage">A carregar produtos aprovados...</div>
+  </div>
+  <p class="muted">Para confirmar disponibilidade e condições de entrega, contacte a OCAM.</p>
+</section>
 
 <section id="fornecedores">
   <div class="panel" style="max-width:760px;margin:auto">
     <h2>🤝 Seja fornecedor da OCAM MARKET</h2>
     <p>Preencha os dados para apresentar a sua candidatura. A OCAM irá analisar e aprovar antes de permitir a publicação de produtos.</p>
     <form id="supplierSignupForm">
-      <div class="two">
-        <div><label>Nome da empresa / comerciante</label><input id="sBusiness" required maxlength="120" style="width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccd6e5;border-radius:8px"></div>
-        <div><label>Telefone</label><input id="sPhone" required maxlength="30" style="width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccd6e5;border-radius:8px"></div>
-        <div><label>E-mail</label><input id="sEmail" type="email" required maxlength="160" style="width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccd6e5;border-radius:8px"></div>
-        <div><label>NIF (9 dígitos, se aplicável)</label><input id="sNif" inputmode="numeric" pattern="[0-9]{9}" maxlength="9" style="width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccd6e5;border-radius:8px"></div>
-        <div><label>Morada / localização</label><input id="sAddress" required maxlength="220" style="width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccd6e5;border-radius:8px"></div>
-        <div><label>Descrição da actividade</label><input id="sDescription" required maxlength="500" style="width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccd6e5;border-radius:8px"></div>
-        <div><label>Palavra-passe (mínimo 8 caracteres)</label><input id="sPassword" type="password" minlength="8" autocomplete="new-password" required style="width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccd6e5;border-radius:8px"></div>
-        <div><label>Confirmar palavra-passe</label><input id="sPassword2" type="password" minlength="8" autocomplete="new-password" required style="width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccd6e5;border-radius:8px"></div>
-      </div>
+      <label>Nome da empresa / comerciante</label>
+      <input id="sBusiness" required maxlength="120">
+      <label>Telefone</label>
+      <input id="sPhone" required maxlength="30">
+      <label>E-mail</label>
+      <input id="sEmail" type="email" required maxlength="160">
+      <label>NIF (9 dígitos, se aplicável)</label>
+      <input id="sNif" inputmode="numeric" pattern="[0-9]{9}" maxlength="9">
+      <label>Morada / localização</label>
+      <input id="sAddress" required maxlength="220">
+      <label>Descrição da actividade</label>
+      <input id="sDescription" required maxlength="500">
+      <label>Palavra-passe (mínimo 8 caracteres)</label>
+      <input id="sPassword" type="password" minlength="8" autocomplete="new-password" required>
+      <label>Confirmar palavra-passe</label>
+      <input id="sPassword2" type="password" minlength="8" autocomplete="new-password" required>
       <button class="btn" type="submit">Enviar candidatura</button>
     </form>
     <p id="supplierSignupMessage" role="status" aria-live="polite"></p>
   </div>
 </section>
 
-<section class="two" id="ofertas"><div class="panel dark"><h2>🛍️ Quer comprar?</h2><p>Escolha o produto, envie o pedido à OCAM e receba acompanhamento até à entrega.</p><a class="btn" href="https://wa.me/244945887548?text=Ola%2C%20quero%20fazer%20uma%20encomenda%20na%20OCAM%20MARKET">Fazer uma encomenda</a></div>
-<div class="panel"><h2>🤝 É fornecedor?</h2><p>Apresente a sua empresa através do formulário de candidatura.</p><a class="btn" href="#fornecedores">Candidatar-me como fornecedor</a></div></section><section id="como"><div class="head"><h2>Como funciona?</h2><p>A OCAM acompanha cada pedido do início à entrega.</p></div><div class="steps"><div class="step"><b>01 · Escolha</b>O cliente encontra o produto.</div><div class="step"><b>02 · Encomenda</b>Envia o pedido à OCAM.</div><div class="step"><b>03 · Confirmação</b>A OCAM confirma stock, preço e condições.</div><div class="step"><b>04 · Entrega</b>A OCAM coordena a entrega e informa o cliente.</div></div></section>
+<section class="two" id="ofertas">
+  <div class="panel dark">
+    <h2>🛍️ Quer comprar?</h2>
+    <p>Escolha o produto, envie o pedido à OCAM e receba acompanhamento até à entrega.</p>
+    <a class="btn" href="https://wa.me/244945887548">Fazer uma encomenda</a>
+  </div>
+  <div class="panel">
+    <h2>🤝 É fornecedor?</h2>
+    <p>Apresente a sua empresa através do formulário de candidatura.</p>
+    <a class="btn" href="#fornecedores">Candidatar-me como fornecedor</a>
+  </div>
+</section>
 
-<section id="area-fornecedor" style="background:#f8faff"><div class="head"><h2>Área do Fornecedor</h2><p>Entre para consultar a sua candidatura e, quando aprovado, cadastrar produtos para análise da OCAM.</p></div><div class="panel" id="supplierLoginBox" style="max-width:520px;margin:auto"><form id="supplierLoginForm"><label for="supplierLoginEmail">E-mail utilizado no cadastro</label><input id="supplierLoginEmail" type="email" autocomplete="username" required style="display:block;width:100%;padding:13px;margin:8px 0 14px;border:1px solid #ccd6e5;border-radius:8px"><label for="supplierLoginPassword">Palavra-passe</label><input id="supplierLoginPassword" type="password" autocomplete="current-password" required style="display:block;width:100%;padding:13px;margin:8px 0 14px;border:1px solid #ccd6e5;border-radius:8px"><button class="btn" type="submit">Entrar na área do fornecedor</button></form><p id="supplierLoginMessage" role="status" aria-live="polite"></p></div><div class="panel" id="supplierPortalPanel" style="display:none;max-width:760px;margin:18px auto"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><h3>O meu cadastro</h3><p id="supplierPortalEmail" class="muted"></p></div><button class="btn" id="supplierLogout" type="button">Terminar sessão</button></div><div id="supplierPortalDetails"></div>
-<div id="supplierProductsArea" style="display:none;margin-top:24px;border-top:1px solid #e4eaf3;padding-top:20px">
-  <h3>Cadastrar novo produto</h3>
-  <p class="muted">Os produtos enviados ficam pendentes até à aprovação da OCAM.</p>
-  <form id="productForm">
-    <label for="productName">Nome do produto</label>
-    <input id="productName" required maxlength="120" style="display:block;width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccd6e5;border-radius:8px">
-    <label for="productCategory">Categoria</label>
-    <select id="productCategory" required style="display:block;width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccd6e5;border-radius:8px"><option value="">A carregar categorias...</option></select>
-    <label for="productDescription">Descrição</label>
-    <textarea id="productDescription" rows="3" maxlength="1500" style="display:block;width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccd6e5;border-radius:8px"></textarea>
-    <label for="productPrice">Preço (Kz)</label>
-    <input id="productPrice" type="number" min="0" step="0.01" required style="display:block;width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccd6e5;border-radius:8px">
-    <label for="productStock">Quantidade em stock</label>
-    <input id="productStock" type="number" min="0" step="1" required style="display:block;width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccd6e5;border-radius:8px">
-    <label for="productImageFiles">Fotografias do produto (até 5)</label>
-    <input id="productImageFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple style="display:block;width:100%;padding:12px;margin:7px 0 8px;border:1px solid #ccd6e5;border-radius:8px">
-    <small class="muted">Escolha até 5 fotografias da galeria. JPG, PNG ou WebP. Máximo de 5 MB por fotografia. A primeira será a fotografia principal.</small>
-    <div id="productImagePreview" class="muted" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"></div>
-    <label for="productImage">Ou cole um link de fotografia (opcional)</label>
-    <input id="productImage" type="url" placeholder="https://..." style="display:block;width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccd6e5;border-radius:8px">
-    <button class="btn" type="submit">Enviar produto para aprovação</button>
-  </form>
-  <p id="productFormMessage" role="status" aria-live="polite"></p>
-  <h3 style="margin-top:24px">Os meus produtos</h3>
-  <div id="supplierProductsList"></div>
-</div>
-</div></section>
-<section id="admin" style="background:#eef3fb">
-  <div class="head"><h2>Área administrativa OCAM</h2>
-  <p>Acesso reservado à administração. A tua conta será validada pelo Supabase.</p></div>
+<section id="como">
+  <div class="head">
+    <h2>Como funciona?</h2>
+    <p>A OCAM acompanha cada pedido do início à entrega.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><b>01 · Escolha</b>O cliente encontra o produto.</div>
+    <div class="step"><b>02 · Encomenda</b>Envia o pedido à OCAM.</div>
+    <div class="step"><b>03 · Confirmação</b>A OCAM confirma stock, preço e condições.</div>
+    <div class="step"><b>04 · Entrega</b>A OCAM coordena a entrega e informa o cliente.</div>
+  </div>
+</section>
+
+<section id="area-fornecedor">
+  <div class="head">
+    <h2>Área do Fornecedor</h2>
+    <p>Entre para consultar a sua candidatura e, quando aprovado, cadastrar produtos para análise da OCAM.</p>
+  </div>
+  <div class="panel" id="supplierLoginBox" style="max-width:520px;margin:auto">
+    <form id="supplierLoginForm">
+      <label>E-mail utilizado no cadastro</label>
+      <input id="supplierLoginEmail" type="email" autocomplete="username" required>
+      <label>Palavra-passe</label>
+      <input id="supplierLoginPassword" type="password" autocomplete="current-password" required>
+      <button class="btn" type="submit">Entrar na área do fornecedor</button>
+    </form>
+    <p id="supplierLoginMessage" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="panel" id="supplierPortalPanel" style="display:none;max-width:760px;margin:18px auto">
+    <h3>O meu cadastro</h3>
+    <p id="supplierPortalEmail" class="muted"></p>
+    <button class="btn" id="supplierLogout" type="button">Terminar sessão</button>
+    <div id="supplierPortalDetails"></div>
+
+    <div id="supplierProductsArea" style="display:none;margin-top:24px">
+      <h3>Cadastrar novo produto</h3>
+      <p class="muted">Os produtos enviados ficam pendentes até à aprovação da OCAM.</p>
+      <form id="productForm">
+        <label>Nome do produto</label>
+        <input id="productName" required maxlength="120">
+        <label>Categoria</label>
+        <select id="productCategory" required>
+          <option value="">A carregar categorias...</option>
+        </select>
+        <label>Descrição</label>
+        <textarea id="productDescription" rows="3" maxlength="1500"></textarea>
+        <label>Preço (Kz)</label>
+        <input id="productPrice" type="number" min="0" step="0.01" required>
+        <label>Quantidade em stock</label>
+        <input id="productStock" type="number" min="0" step="1" required>
+        <label>Fotografias do produto (até 5)</label>
+        <input id="productImageFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+        <small>JPG, PNG ou WebP. Máximo de 5 MB por fotografia.</small>
+        <div id="productImagePreview"></div>
+        <label>Ou cole um link de fotografia (opcional)</label>
+        <input id="productImage" type="url" placeholder="https://...">
+        <button class="btn" type="submit">Enviar produto para aprovação</button>
+      </form>
+      <p id="productFormMessage" role="status" aria-live="polite"></p>
+      <h3>Os meus produtos</h3>
+      <div id="supplierProductsList"></div>
+    </div>
+  </div>
+</section>
+
+<section id="admin">
+  <div class="head">
+    <h2>Área administrativa OCAM</h2>
+    <p>Acesso reservado à administração. A tua conta será validada pelo Supabase.</p>
+  </div>
   <div class="panel" id="adminLoginBox" style="max-width:520px;margin:auto">
     <h3>Entrar na administração</h3>
     <form id="adminLoginForm">
-      <label for="adminEmail">E-mail administrativo</label>
-      <input id="adminEmail" type="email" autocomplete="username" required
-        style="display:block;width:100%;padding:13px;margin:8px 0 14px;border:1px solid #ccd6e5;border-radius:8px">
-      <label for="adminPassword">Palavra-passe</label>
-      <input id="adminPassword" type="password" autocomplete="current-password" required
-        style="display:block;width:100%;padding:13px;margin:8px 0 14px;border:1px solid #ccd6e5;border-radius:8px">
+      <label>E-mail administrativo</label>
+      <input id="adminEmail" type="email" autocomplete="username" required>
+      <label>Palavra-passe</label>
+      <input id="adminPassword" type="password" autocomplete="current-password" required>
       <button class="btn" type="submit">Entrar</button>
     </form>
     <p id="adminLoginMessage" role="status" aria-live="polite"></p>
   </div>
+
   <div class="panel" id="adminPanel" style="display:none">
-    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
-      <div><h3 style="margin-bottom:4px">Painel de fornecedores</h3><p id="adminIdentity" class="muted"></p></div>
-      <button class="btn" id="adminLogout" type="button">Terminar sessão</button>
-    </div>
+    <h3>Painel de fornecedores</h3>
+    <p id="adminIdentity" class="muted"></p>
+    <button class="btn" id="adminLogout" type="button">Terminar sessão</button>
     <p id="supplierMessage" role="status" aria-live="polite"></p>
     <div id="supplierList"></div>
-    <hr style="margin:28px 0;border:0;border-top:1px solid #dce4ef">
+    <hr>
     <h3>Produtos para análise</h3>
     <p class="muted">Apenas produtos aprovados ficam visíveis no catálogo público.</p>
     <p id="adminProductMessage" role="status" aria-live="polite"></p>
@@ -187,710 +309,1081 @@ section{padding:34px 16px}
   </div>
 </section>
 
-<section class="two" id="sobre"><div class="panel"><h2>Sobre a OCAM MARKET</h2><p>Uma plataforma de comércio e intermediação que aproxima clientes e fornecedores aprovados, começando na Lunda Sul e com visão de expansão nacional.</p></div><div class="panel"><h2>Confiança em cada negócio</h2><p>Rede de fornecedores avaliados, informação clara sobre produtos e apoio ao cliente durante a compra.</p></div></section>
+<section class="two" id="sobre">
+  <div class="panel">
+    <h2>Sobre a OCAM MARKET</h2>
+    <p>Uma plataforma de comércio e intermediação que aproxima clientes e fornecedores aprovados, começando na Lunda Sul e com visão de expansão nacional.</p>
+  </div>
+  <div class="panel">
+    <h2>Confiança em cada negócio</h2>
+    <p>Rede de fornecedores avaliados, informação clara sobre produtos e apoio ao cliente durante a compra.</p>
+  </div>
+</section>
 </main>
-<footer id="contactos"><div class="foot"><div><div class="logo" style="color:white">🛒 OCAM<span>MARKET</span></div><p>O mercado de todos, com a confiança da OCAM.<br>Base inicial: Saurimo, Lunda Sul.</p></div><div><h3>Explorar</h3><a href="#categorias">Categorias</a><br><a href="#produtos">Produtos</a><br><a href="#fornecedores">Seja fornecedor</a></div><div><h3>Contactos</h3><p>Apoio ao cliente<br><b>+244 945 887 548</b><br><a href="https://wa.me/244945887548">WhatsApp OCAM</a></p></div></div><div class="copy">© 2026 OCAM MARKET. Uma iniciativa OCAM Comércio e Prestação de Serviços.</div></footer>
+
+<footer id="contactos">
+  <div class="foot">
+    <div>
+      <div class="logo" style="color:white">🛒 OCAM<span>MARKET</span></div>
+      <p>O mercado de todos, com a confiança da OCAM.<br>Base inicial: Saurimo, Lunda Sul.</p>
+    </div>
+    <div>
+      <h3>Explorar</h3>
+      <a href="#categorias">Categorias</a><br>
+      <a href="#produtos">Produtos</a><br>
+      <a href="#fornecedores">Seja fornecedor</a>
+    </div>
+    <div>
+      <h3>Contactos</h3>
+      <p>Apoio ao cliente<br><b>+244 945 887 548</b><br>
+      <a href="https://wa.me/244945887548">WhatsApp OCAM</a></p>
+    </div>
+  </div>
+  <div class="copy">© 2026 OCAM MARKET. Uma iniciativa OCAM Comércio e Prestação de Serviços.</div>
+</footer>
+
 <a class="float" href="https://wa.me/244945887548">WhatsApp OCAM</a>
-<script>function pesquisar(e){e.preventDefault();let q=document.getElementById('q').value.toLowerCase().trim();document.querySelectorAll('#grid .card').forEach(c=>c.style.display=(!q||(c.dataset.key||'').includes(q)||c.innerText.toLowerCase().includes(q))?'block':'none');document.getElementById('produtos').scrollIntoView({behavior:'smooth'});}</script>
+
+<script>
+function pesquisar(event) {
+  event.preventDefault();
+  const q = document.getElementById('q').value.toLowerCase().trim();
+  document.querySelectorAll('#grid .card').forEach(card => {
+    card.style.display = (!q || (card.dataset.key || '').includes(q) ||
+      card.innerText.toLowerCase().includes(q)) ? '' : 'none';
+  });
+  document.getElementById('produtos').scrollIntoView({behavior:'smooth'});
+}
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-(function(){
+(function () {
   const SUPABASE_URL = 'https://nxlagmcqifiqsfyszlsi.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_x5_YSzYBwNvZGtuCUC0ISw_RgPsS2uI';
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
+  const $ = id => document.getElementById(id);
+  const say = (el, message, error=false) => {
+    if (!el) return;
+    el.textContent = message;
+    el.style.color = error ? '#b42318' : '#176b3a';
+  };
+  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+
+  let currentSupplier = null;
+
+  // CATÁLOGO PÚBLICO
   async function loadPublicProducts() {
-    const grid = document.getElementById('grid');
-    const message = document.getElementById('publicProductsMessage');
-    if (!grid) return;
+    const grid = $('grid');
+    const message = $('publicProductsMessage');
     const {data, error} = await client.from('products')
       .select('id,name,description,price,stock,image_url,status')
       .eq('status','approved')
       .gt('stock',0)
       .order('created_at',{ascending:false});
+
     if (error) {
-      if (message) message.textContent = 'Não foi possível carregar os produtos. Tente actualizar a página.';
-      console.error('Catálogo OCAM:', error.message);
+      say(message,'Não foi possível carregar os produtos. Actualize a página.',true);
+      console.error(error);
       return;
     }
-    if (!data || data.length === 0) {
-      if (message) message.textContent = 'Ainda não existem produtos aprovados disponíveis.';
+    if (!data || !data.length) {
+      say(message,'Ainda não existem produtos aprovados disponíveis.');
       return;
     }
-    const productIds = data.map(p => p.id);
-    const {data: galleries, error: galleryError} = await client.from('product_images')
+
+    const ids = data.map(p => p.id);
+    const {data:galleries,error:galleryError} = await client
+      .from('product_images')
       .select('product_id,image_url,sort_order')
-      .in('product_id',productIds)
+      .in('product_id',ids)
       .order('sort_order',{ascending:true});
-    if (galleryError) console.warn('Galeria de imagens indisponível:', galleryError.message);
+
+    if (galleryError) console.warn('Galeria indisponível:',galleryError.message);
+
     const galleryMap = {};
     (galleries || []).forEach(img => {
       if (!galleryMap[img.product_id]) galleryMap[img.product_id] = [];
       galleryMap[img.product_id].push(img.image_url);
     });
+
     grid.innerHTML = data.map(p => {
       const photos = galleryMap[p.id] || (p.image_url ? [p.image_url] : []);
       const visual = photos.length
-        ? `<div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:6px">${photos.map((url,index) => `<img src="${escapeHtml(url)}" alt="${escapeHtml(p.name)} — fotografia ${index+1}" loading="lazy" style="flex:0 0 100%;width:100%;height:180px;object-fit:contain;background:#f0f4fb;border-radius:10px">`).join('')}</div>`
+        ? `<div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:6px">
+            ${photos.map((url,i) => `<img src="${escapeHtml(url)}"
+              alt="${escapeHtml(p.name)} — fotografia ${i+1}"
+              loading="lazy"
+              style="flex:0 0 100%;width:100%;height:180px;object-fit:contain;background:#f0f4fb;border-radius:10px">`).join('')}
+           </div>`
         : '<div class="pic">🛍️</div>';
-      const description = p.description ? escapeHtml(p.description) : 'Consulte a OCAM para mais informações.';
-      const price = Number(p.price).toLocaleString('pt-PT');
+
       const searchable = `${p.name} ${p.description || ''}`.toLowerCase();
-      const messageText = encodeURIComponent('Olá, gostaria de informações sobre o produto: ' + p.name);
-      return `<article class="card" data-key="${escapeHtml(searchable)}">
-        ${visual}<h3>${escapeHtml(p.name)}</h3><p>${description}</p>
-        <div class="price">${price} Kz</div><p class="muted">Disponíveis: ${Number(p.stock)}</p>
-        <a class="btn" href="https://wa.me/244945887548?text=${messageText}" target="_blank" rel="noopener">Consultar disponibilidade</a>
+      return `<article class="card"
+        data-product-id="${escapeHtml(p.id)}"
+        data-stock="${Number(p.stock)}"
+        data-key="${escapeHtml(searchable)}">
+        ${visual}
+        <h3>${escapeHtml(p.name)}</h3>
+        <p>${escapeHtml(p.description || 'Consulte a OCAM para mais informações.')}</p>
+        <div class="price">${Number(p.price).toLocaleString('pt-PT')} Kz</div>
+        <p class="muted">Disponíveis: ${Number(p.stock)}</p>
+        <a class="btn" href="https://wa.me/244945887548?text=${encodeURIComponent('Olá, gostaria de informações sobre o produto: '+p.name)}" target="_blank" rel="noopener">Consultar disponibilidade</a>
       </article>`;
     }).join('');
+
+    say(message,`${data.length} produto(s) disponível(eis).`);
   }
 
+  // ÁREA DO FORNECEDOR
+  const supplierSignupForm = $('supplierSignupForm');
+  const supplierLoginForm = $('supplierLoginForm');
 
+  async function loadProductCategories() {
+    const select = $('productCategory');
+    const {data,error} = await client.from('categories')
+      .select('id,name').order('name');
 
-  loadPublicProducts();
+    if (error) {
+      select.innerHTML = '<option value="">Não foi possível carregar categorias</option>';
+      return;
+    }
+    select.innerHTML = '<option value="">Seleccione uma categoria</option>' +
+      (data || []).map(c =>
+        `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`
+      ).join('');
+  }
 
-  const loginBox = document.getElementById('adminLoginBox');
-  const panel = document.getElementById('adminPanel');
-  const loginForm = document.getElementById('adminLoginForm');
-  const loginMessage = document.getElementById('adminLoginMessage');
-  const supplierMessage = document.getElementById('supplierMessage');
-  const supplierList = document.getElementById('supplierList');
+  async function loadSupplierProducts(supplierId) {
+    const list = $('supplierProductsList');
+    list.innerHTML = '<p class="muted">A carregar produtos...</p>';
 
-  const supplierSignupForm = document.getElementById('supplierSignupForm');
-  const supplierSignupMessage = document.getElementById('supplierSignupMessage');
-  const supplierLoginForm = document.getElementById('supplierLoginForm');
-  const supplierLoginMessage = document.getElementById('supplierLoginMessage');
-  const supplierLoginBox = document.getElementById('supplierLoginBox');
-  const supplierPortalPanel = document.getElementById('supplierPortalPanel');
-  const supplierPortalDetails = document.getElementById('supplierPortalDetails');
-  supplierLoginForm.addEventListener('submit', async (event) => {
-    event.preventDefault(); say(supplierLoginMessage, 'A validar os dados...');
-    const email=document.getElementById('supplierLoginEmail').value.trim();
-    const password=document.getElementById('supplierLoginPassword').value;
-    const {data,error}=await client.auth.signInWithPassword({email,password});
-    if(error){say(supplierLoginMessage,'Não foi possível entrar. Confirma o e-mail e a palavra-passe.',true);return;}
-    await showSupplierPortal(data.user);
-  });
-  async function showSupplierPortal(user){
-    const {data:profile,error:pe}=await client.from('profiles').select('role').eq('id',user.id).single();
-    if(pe||!profile||profile.role!=='customer'){say(supplierLoginMessage,'Esta conta não está registada como conta de fornecedor.',true);await client.auth.signOut();return;}
+    const {data,error} = await client.from('products')
+      .select('id,name,price,stock,status,created_at')
+      .eq('supplier_id',supplierId)
+      .order('created_at',{ascending:false});
+
+    if (error) {
+      list.textContent = 'Não foi possível carregar os produtos: '+error.message;
+      return;
+    }
+    if (!data || !data.length) {
+      list.innerHTML = '<p class="muted">Ainda não submeteu produtos.</p>';
+      return;
+    }
+
+    const labels = {
+      pending:'Pendente',
+      approved:'Aprovado',
+      rejected:'Rejeitado',
+      suspended:'Suspenso'
+    };
+
+    list.innerHTML = data.map(p => `
+      <article class="card" style="margin:10px 0">
+        <h4>${escapeHtml(p.name)}</h4>
+        <p>Preço: ${Number(p.price).toLocaleString('pt-PT')} Kz · Stock: ${Number(p.stock)}</p>
+        <p><b>Estado:</b> ${escapeHtml(labels[p.status] || p.status)}</p>
+      </article>
+    `).join('');
+  }
+
+  async function finishPendingSupplierApplication(user) {
+    const raw = localStorage.getItem('ocam_supplier_application');
+    if (!raw || !user) return;
+
+    let app;
+    try {
+      app = JSON.parse(raw);
+    } catch (_) {
+      localStorage.removeItem('ocam_supplier_application');
+      return;
+    }
+
+    if ((user.email || '').toLowerCase() !== (app.business_email || '').toLowerCase()) return;
+
+    const {error} = await client.rpc('submit_supplier_application',{
+      p_business_name:app.business_name,
+      p_phone:app.phone,
+      p_business_email:app.business_email,
+      p_nif:app.nif || null,
+      p_address:app.address,
+      p_description:app.description
+    });
+
+    if (error) {
+      say($('supplierLoginMessage'),'Não foi possível concluir a candidatura: '+error.message,true);
+      return;
+    }
+    localStorage.removeItem('ocam_supplier_application');
+  }
+
+  async function showSupplierPortal(user) {
+    const {data:profile,error:profileError} = await client
+      .from('profiles').select('role').eq('id',user.id).single();
+
+    if (profileError || !profile || profile.role !== 'customer') {
+      say($('supplierLoginMessage'),'Esta conta não está registada como conta de fornecedor.',true);
+      await client.auth.signOut();
+      return;
+    }
+
     await finishPendingSupplierApplication(user);
-    const {data:supplier,error}=await client.from('suppliers').select('id,business_name,verification_status,rejection_reason').eq('profile_id',user.id).maybeSingle();
-    if(error){say(supplierLoginMessage,'Não foi possível consultar a candidatura: '+error.message,true);return;}
-    if(!supplier){say(supplierLoginMessage,'Ainda não encontramos uma candidatura associada a esta conta. Volte ao formulário e envie os dados, ou contacte o apoio OCAM.',true);return;}
-    supplierLoginBox.style.display='none';supplierPortalPanel.style.display='block';document.getElementById('supplierPortalEmail').textContent=user.email||'';
-    const labels={pending:'Pendente — aguarda análise da OCAM.',approved:'Aprovado — já pode cadastrar produtos para análise da OCAM.',rejected:'Rejeitado — contacte a OCAM para esclarecimentos.',suspended:'Suspenso — contacte o apoio OCAM.'};
-    supplierPortalDetails.innerHTML='<h3>'+escapeHtml(supplier.business_name)+'</h3><p><b>Estado:</b> '+escapeHtml(labels[supplier.verification_status]||supplier.verification_status)+'</p>'+(supplier.rejection_reason?'<p><b>Motivo:</b> '+escapeHtml(supplier.rejection_reason)+'</p>':'');
-    const productsArea = document.getElementById('supplierProductsArea');
+
+    const {data:supplier,error} = await client.from('suppliers')
+      .select('id,business_name,verification_status,rejection_reason')
+      .eq('profile_id',user.id).maybeSingle();
+
+    if (error || !supplier) {
+      say($('supplierLoginMessage'),'Não foi possível localizar a candidatura. Contacte o apoio OCAM.',true);
+      return;
+    }
+
+    $('supplierLoginBox').style.display = 'none';
+    $('supplierPortalPanel').style.display = 'block';
+    $('supplierPortalEmail').textContent = user.email || '';
+
+    const labels = {
+      pending:'Pendente — aguarda análise da OCAM.',
+      approved:'Aprovado — já pode cadastrar produtos para análise.',
+      rejected:'Rejeitado — contacte a OCAM para esclarecimentos.',
+      suspended:'Suspenso — contacte o apoio OCAM.'
+    };
+
+    $('supplierPortalDetails').innerHTML =
+      `<h3>${escapeHtml(supplier.business_name)}</h3>
+       <p><b>Estado:</b> ${escapeHtml(labels[supplier.verification_status] || supplier.verification_status)}</p>` +
+      (supplier.rejection_reason
+        ? `<p><b>Motivo:</b> ${escapeHtml(supplier.rejection_reason)}</p>` : '');
+
     if (supplier.verification_status === 'approved') {
       currentSupplier = supplier;
-      productsArea.style.display = 'block';
+      $('supplierProductsArea').style.display = 'block';
       await loadProductCategories();
       await loadSupplierProducts(supplier.id);
     } else {
       currentSupplier = null;
-      productsArea.style.display = 'none';
+      $('supplierProductsArea').style.display = 'none';
     }
   }
 
-  let currentSupplier = null;
-
-  async function loadSupplierProducts(supplierId) {
-    const list = document.getElementById('supplierProductsList');
-    list.innerHTML = '<p class="muted">A carregar produtos...</p>';
-    const {data, error} = await client.from('products')
-      .select('id,name,price,stock,status,created_at')
-      .eq('supplier_id', supplierId).order('created_at', {ascending:false});
-    if (error) { list.innerHTML = '<p>Não foi possível carregar os produtos: '+escapeHtml(error.message)+'</p>'; return; }
-    if (!data || !data.length) { list.innerHTML = '<p class="muted">Ainda não submeteu produtos.</p>'; return; }
-    const labels = {pending:'Pendente',approved:'Aprovado',rejected:'Rejeitado',suspended:'Suspenso'};
-    list.innerHTML = data.map(p => `<article class="card" style="margin:10px 0">
-      <h4>${escapeHtml(p.name)}</h4><p>Preço: ${Number(p.price).toLocaleString('pt-PT')} Kz · Stock: ${p.stock}</p>
-      <p><b>Estado:</b> ${escapeHtml(labels[p.status] || p.status)}</p>
-    </article>`).join('');
-  }
-
-  async function loadProductCategories() {
-    const select = document.getElementById('productCategory');
-    const {data,error} = await client.from('categories').select('id,name').order('name');
-    if (error) { select.innerHTML = '<option value="">Não foi possível carregar categorias</option>'; return; }
-    select.innerHTML = '<option value="">Seleccione uma categoria</option>' +
-      (data || []).map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
-  }
-
-
-  const productImageFilesInput = document.getElementById('productImageFiles');
-  if (productImageFilesInput) {
-    productImageFilesInput.addEventListener('change', () => {
-      const files = Array.from(productImageFilesInput.files || []);
-      const preview = document.getElementById('productImagePreview');
-      if (files.length > 5) {
-        productImageFilesInput.value = '';
-        preview.textContent = 'Seleccione no máximo 5 fotografias.';
-        return;
-      }
-      preview.innerHTML = '';
-      files.forEach(file => {
-        if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
-          preview.textContent = 'Cada fotografia deve ser JPG, PNG ou WebP e ter até 5 MB.';
-          productImageFilesInput.value = '';
-          return;
-        }
-        const img = document.createElement('img');
-        img.src = URL.createObjectURL(file);
-        img.alt = 'Pré-visualização da fotografia';
-        img.style.cssText = 'width:76px;height:76px;object-fit:cover;border-radius:8px;border:1px solid #ccd6e5';
-        preview.appendChild(img);
-      });
-      if (files.length) {
-        const count = document.createElement('small');
-        count.textContent = `${files.length} de 5 fotografias seleccionadas`;
-        preview.appendChild(count);
-      }
-    });
-  }
-
-  document.getElementById('productForm').addEventListener('submit', async (event) => {
+  supplierLoginForm.addEventListener('submit',async event => {
     event.preventDefault();
-    if (!currentSupplier) { say(document.getElementById('productFormMessage'),'Sessão de fornecedor não identificada.',true); return; }
-    const submit = event.currentTarget.querySelector('button[type="submit"]');
-    submit.disabled = true;
-    say(document.getElementById('productFormMessage'),'A enviar produto para análise...');
-    const imageFiles = Array.from(document.getElementById('productImageFiles').files || []);
-    let imageUrl = document.getElementById('productImage').value.trim() || null;
-    if (imageFiles.length > 5) {
-      say(document.getElementById('productFormMessage'),'Pode seleccionar no máximo 5 fotografias.',true);
-      submit.disabled = false;
-      return;
-    }
-    for (const file of imageFiles) {
-      if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
-        say(document.getElementById('productFormMessage'),'Cada fotografia deve ser JPG, PNG ou WebP e não pode ultrapassar 5 MB.',true);
-        submit.disabled = false;
-        return;
-      }
-    }
-    const payload = { supplier_id: currentSupplier.id,
-      category_id: document.getElementById('productCategory').value,
-      name: document.getElementById('productName').value.trim(),
-      description: document.getElementById('productDescription').value.trim(),
-      price: Number(document.getElementById('productPrice').value),
-      stock: Number(document.getElementById('productStock').value),
-      image_url: imageUrl
-    };
-    const {data: insertedProducts, error} = await client.from('products').insert(payload).select('id').single();
+    say($('supplierLoginMessage'),'A validar os dados...');
+    const email = $('supplierLoginEmail').value.trim();
+    const password = $('supplierLoginPassword').value;
+    const {data,error} = await client.auth.signInWithPassword({email,password});
+
     if (error) {
-      say(document.getElementById('productFormMessage'),'Não foi possível enviar: '+error.message,true);
-      submit.disabled = false;
+      say($('supplierLoginMessage'),'Não foi possível entrar. Confirme o e-mail e a palavra-passe.',true);
       return;
     }
-    const productId = insertedProducts.id;
-    const imageRows = [];
-    for (let i = 0; i < imageFiles.length; i++) {
-      const file = imageFiles[i];
-      const extension = file.type === 'image/jpeg' ? 'jpg' : file.type === 'image/png' ? 'png' : 'webp';
-      const filePath = `${currentSupplier.id}/${productId}/${crypto.randomUUID()}.${extension}`;
-      say(document.getElementById('productFormMessage'),`A carregar fotografia ${i + 1} de ${imageFiles.length}...`);
-      const {error: uploadError} = await client.storage.from('produtos-imagens').upload(filePath,file,{contentType:file.type,upsert:false});
-      if (uploadError) {
-        say(document.getElementById('productFormMessage'),'O produto foi criado, mas houve um erro ao carregar as fotografias: '+uploadError.message+'. Contacte a OCAM para corrigir o cadastro.',true);
-        submit.disabled = false;
-        return;
-      }
-      const {data: publicData} = client.storage.from('produtos-imagens').getPublicUrl(filePath);
-      imageRows.push({product_id:productId,supplier_id:currentSupplier.id,image_url:publicData.publicUrl,storage_path:filePath,sort_order:i});
-    }
-    if (imageRows.length) {
-      const {error: imageInsertError} = await client.from('product_images').insert(imageRows);
-      if (imageInsertError) {
-        say(document.getElementById('productFormMessage'),'O produto foi criado, mas não foi possível guardar a galeria: '+imageInsertError.message+'. Contacte a OCAM.',true);
-        submit.disabled = false;
-        return;
-      }
-      // Backward compatibility: first image remains in products.image_url.
-      await client.from('products').update({image_url:imageRows[0].image_url}).eq('id',productId);
-    }
-    event.currentTarget.reset();
-    document.getElementById('productImagePreview').innerHTML = '';
-    say(document.getElementById('productFormMessage'),'Produto enviado! Ficou pendente até à aprovação da OCAM.');
-    await loadSupplierProducts(currentSupplier.id);
-    submit.disabled = false;
+    await showSupplierPortal(data.user);
   });
 
-  async function loadAdminProducts() {
-    const target = document.getElementById('adminProductList');
-    const msg = document.getElementById('adminProductMessage');
-    say(msg,'A carregar produtos...');
-    const {data,error} = await client.from('products')
-      .select('id,name,price,stock,status,image_url,suppliers(business_name)')
-      .order('created_at',{ascending:false});
-    if (error) { say(msg,'Não foi possível carregar produtos: '+error.message,true); return; }
-    const rows = data || [];
-    if (!rows.length) { target.innerHTML='<p class="muted">Ainda não existem produtos submetidos.</p>'; say(msg,'Consulta concluída.'); return; }
-    target.innerHTML = rows.map(p => {
-      let buttons = '';
-      if (p.status === 'pending') buttons = `<button class="btn" data-product-action="approved" data-product-id="${p.id}">Aprovar</button> <button class="btn" style="background:#f5c2c7" data-product-action="rejected" data-product-id="${p.id}">Rejeitar</button>`;
-      else if (p.status === 'approved') buttons = `<button class="btn" style="background:#e7eaf0" data-product-action="suspended" data-product-id="${p.id}">Suspender</button>`;
-      else if (p.status === 'suspended' || p.status === 'rejected') buttons = `<button class="btn" data-product-action="approved" data-product-id="${p.id}">Aprovar</button>`;
-      return `<article class="card" style="margin:10px 0">
-        <h4>${escapeHtml(p.name)}</h4><p>Fornecedor: ${escapeHtml(p.suppliers?.business_name || 'Fornecedor')}</p>
-        <p>Preço: ${Number(p.price).toLocaleString('pt-PT')} Kz · Stock: ${p.stock}</p>
-        <p><b>Estado:</b> ${escapeHtml(p.status)}</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">${buttons}</div>
-      </article>`;
-    }).join('');
-    say(msg,'Produtos encontrados: '+rows.length);
-  }
-
-  document.getElementById('adminProductList').addEventListener('click', async (event) => {
-    const button = event.target.closest('button[data-product-action]');
-    if (!button) return;
-    const status = button.dataset.productAction;
-    if (!confirm('Confirmas a alteração do estado deste produto?')) return;
-    button.disabled = true;
-    const {error} = await client.from('products').update({status}).eq('id',button.dataset.productId);
-    if (error) { say(document.getElementById('adminProductMessage'),'Não foi possível actualizar: '+error.message,true); button.disabled=false; return; }
-    say(document.getElementById('adminProductMessage'),'Estado do produto actualizado.');
-    await loadAdminProducts();
+  $('supplierLogout').addEventListener('click',async () => {
+    await client.auth.signOut();
+    currentSupplier = null;
+    $('supplierPortalPanel').style.display = 'none';
+    $('supplierLoginBox').style.display = 'block';
+    $('supplierPortalDetails').innerHTML = '';
+    supplierLoginForm.reset();
+    say($('supplierLoginMessage'),'Sessão terminada.');
   });
 
-  document.getElementById('supplierLogout').addEventListener('click',async()=>{await client.auth.signOut();supplierPortalPanel.style.display='none';supplierLoginBox.style.display='block';supplierPortalDetails.innerHTML='';supplierLoginForm.reset();say(supplierLoginMessage,'Sessão terminada.');});
-
-
-  supplierSignupForm.addEventListener('submit', async (event) => {
+  // CANDIDATURA DE FORNECEDOR
+  supplierSignupForm.addEventListener('submit',async event => {
     event.preventDefault();
-    const business_name = document.getElementById('sBusiness').value.trim();
-    const phone = document.getElementById('sPhone').value.trim();
-    const email = document.getElementById('sEmail').value.trim().toLowerCase();
-    const nif = document.getElementById('sNif').value.trim();
-    const address = document.getElementById('sAddress').value.trim();
-    const description = document.getElementById('sDescription').value.trim();
-    const password = document.getElementById('sPassword').value;
-    const password2 = document.getElementById('sPassword2').value;
+
+    const business_name = $('sBusiness').value.trim();
+    const phone = $('sPhone').value.trim();
+    const email = $('sEmail').value.trim().toLowerCase();
+    const nif = $('sNif').value.trim();
+    const address = $('sAddress').value.trim();
+    const description = $('sDescription').value.trim();
+    const password = $('sPassword').value;
+    const password2 = $('sPassword2').value;
 
     if (password !== password2) {
-      say(supplierSignupMessage, 'As palavras-passe não coincidem.', true);
+      say($('supplierSignupMessage'),'As palavras-passe não coincidem.',true);
       return;
     }
     if (nif && !/^\d{9}$/.test(nif)) {
-      say(supplierSignupMessage, 'O NIF deve conter exactamente 9 dígitos.', true);
+      say($('supplierSignupMessage'),'O NIF deve conter exactamente 9 dígitos.',true);
       return;
     }
 
     const submit = supplierSignupForm.querySelector('button[type="submit"]');
     submit.disabled = true;
-    say(supplierSignupMessage, 'A criar a conta e a enviar a candidatura...');
-    const { data, error } = await client.auth.signUp({
+    say($('supplierSignupMessage'),'A criar a conta e a enviar a candidatura...');
+
+    const {data,error} = await client.auth.signUp({
       email,
       password,
-      options: { data: { full_name: business_name }, emailRedirectTo: 'https://inspiring-tartufo-6d1406.netlify.app/' }
+      options:{
+        data:{full_name:business_name},
+        emailRedirectTo:'https://inspiring-tartufo-6d1406.netlify.app/'
+      }
     });
 
     if (error) {
-      say(supplierSignupMessage, 'Não foi possível criar a conta: ' + error.message, true);
+      say($('supplierSignupMessage'),'Não foi possível criar a conta: '+error.message,true);
       submit.disabled = false;
       return;
     }
 
     if (!data.session) {
-      // Keep only non-secret application data until the email is verified.
-      localStorage.setItem('ocam_supplier_application', JSON.stringify({
-        business_name, phone, business_email: email, nif, address, description
+      localStorage.setItem('ocam_supplier_application',JSON.stringify({
+        business_name,phone,business_email:email,nif,address,description
       }));
-      say(supplierSignupMessage,
-        'Conta criada. Confirme o e-mail recebido e depois entre com a mesma conta nesta página para concluir a candidatura. Por segurança, a palavra-passe não foi guardada.');
+      say($('supplierSignupMessage'),
+        'Conta criada. Confirme o e-mail recebido e depois entre nesta página para concluir a candidatura. A palavra-passe não foi guardada.');
       submit.disabled = false;
       return;
     }
 
-    const { error: appError } = await client.rpc('submit_supplier_application', {
-      p_business_name: business_name,
-      p_phone: phone,
-      p_business_email: email,
-      p_nif: nif || null,
-      p_address: address,
-      p_description: description
+    const {error:appError} = await client.rpc('submit_supplier_application',{
+      p_business_name:business_name,
+      p_phone:phone,
+      p_business_email:email,
+      p_nif:nif || null,
+      p_address:address,
+      p_description:description
     });
 
     if (appError) {
-      say(supplierSignupMessage, 'A conta foi criada, mas a candidatura não foi registada: ' + appError.message + '. Inicie sessão e contacte o apoio OCAM para concluir.', true);
-      submit.disabled = false;
-      return;
+      say($('supplierSignupMessage'),'A conta foi criada, mas a candidatura não foi registada: '+appError.message,true);
+    } else {
+      supplierSignupForm.reset();
+      say($('supplierSignupMessage'),'Candidatura enviada com sucesso! Estado inicial: PENDENTE.');
     }
-    supplierSignupForm.reset();
-    say(supplierSignupMessage, 'Candidatura enviada com sucesso! O estado inicial é PENDENTE e a OCAM irá analisar os seus dados.');
     submit.disabled = false;
   });
 
-  // If email confirmation is enabled, a verified supplier can sign in to finish the saved application.
-  async function finishPendingSupplierApplication(user) {
-    const raw = localStorage.getItem('ocam_supplier_application');
-    if (!raw || !user) return;
-    let app;
-    try { app = JSON.parse(raw); } catch (_) { localStorage.removeItem('ocam_supplier_application'); return; }
-    if ((user.email || '').toLowerCase() !== (app.business_email || '').toLowerCase()) return;
-    const { error } = await client.rpc('submit_supplier_application', {
-      p_business_name: app.business_name,
-      p_phone: app.phone,
-      p_business_email: app.business_email,
-      p_nif: app.nif || null,
-      p_address: app.address,
-      p_description: app.description
-    });
-    if (error) { say(supplierLoginMessage, 'Não foi possível concluir a candidatura: ' + error.message, true); return; }
-    localStorage.removeItem('ocam_supplier_application');
-  }  function say(el, message, error=false) {
-    el.textContent = message;
-    el.style.color = error ? '#b42318' : '#176b3a';
-  }
+  // PRÉ-VISUALIZAÇÃO E VALIDAÇÃO DAS FOTOGRAFIAS
+  $('productImageFiles').addEventListener('change',() => {
+    const input = $('productImageFiles');
+    const preview = $('productImagePreview');
+    const files = Array.from(input.files || []);
+    preview.innerHTML = '';
 
-  function escapeHtml(value) {
-    return String(value ?? '').replace(/[&<>"']/g, c => ({
-      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-    }[c]));
-  }
-
-  async function showAdmin(user) {
-    const { data: profile, error } = await client
-      .from('profiles').select('full_name, role').eq('id', user.id).single();
-
-    if (error || !profile || profile.role !== 'admin') {
-      await client.auth.signOut();
-      loginBox.style.display = 'block';
-      panel.style.display = 'none';
-      say(loginMessage, 'Esta conta não tem permissões de administrador.', true);
+    if (files.length > 5) {
+      input.value = '';
+      preview.textContent = 'Seleccione no máximo 5 fotografias.';
       return;
     }
 
-    loginBox.style.display = 'none';
-    panel.style.display = 'block';
-    document.getElementById('adminIdentity').textContent =
-      (profile.full_name || user.email) + ' · Administrador';
-    await loadSuppliers();
-    await loadAdminProducts();
-  }
+    for (const file of files) {
+      if (!['image/jpeg','image/png','image/webp'].includes(file.type) ||
+          file.size > 5 * 1024 * 1024) {
+        input.value = '';
+        preview.textContent = 'Cada fotografia deve ser JPG, PNG ou WebP e ter até 5 MB.';
+        return;
+      }
+      const img = document.createElement('img');
+      img.src = URL.createObjectURL(file);
+      img.alt = 'Pré-visualização';
+      img.style.cssText = 'width:76px;height:76px;object-fit:cover;border-radius:8px';
+      preview.appendChild(img);
+    }
+    if (files.length) {
+      const count = document.createElement('small');
+      count.textContent = `${files.length} de 5 fotografias seleccionadas`;
+      preview.appendChild(count);
+    }
+  });
 
-  async function loadSuppliers() {
-    say(supplierMessage, 'A carregar fornecedores...');
-    const { data, error } = await client
-      .from('suppliers')
-      .select('id,business_name,phone,business_email,nif,address,verification_status,rejection_reason,created_at')
-      .order('created_at', { ascending: false });
+  // SUBMISSÃO DE PRODUTOS
+  $('productForm').addEventListener('submit',async event => {
+    event.preventDefault();
+
+    if (!currentSupplier) {
+      say($('productFormMessage'),'Sessão de fornecedor não identificada.',true);
+      return;
+    }
+
+    const form = event.currentTarget;
+    const submit = form.querySelector('button[type="submit"]');
+    const files = Array.from($('productImageFiles').files || []);
+    submit.disabled = true;
+    say($('productFormMessage'),'A enviar produto para análise...');
+
+    if (files.length > 5 || files.some(file =>
+      !['image/jpeg','image/png','image/webp'].includes(file.type) ||
+      file.size > 5 * 1024 * 1024)) {
+      say($('productFormMessage'),'Verifique as fotografias: máximo 5 imagens JPG, PNG ou WebP de até 5 MB.',true);
+      submit.disabled = false;
+      return;
+    }
+
+    const payload = {
+      supplier_id:currentSupplier.id,
+      category_id:$('productCategory').value,
+      name:$('productName').value.trim(),
+      description:$('productDescription').value.trim(),
+      price:Number($('productPrice').value),
+      stock:Number($('productStock').value),
+      image_url:$('productImage').value.trim() || null
+    };
+
+    if (!payload.name || !payload.category_id ||
+        !Number.isFinite(payload.price) || payload.price <= 0 ||
+        !Number.isInteger(payload.stock) || payload.stock < 0) {
+      say($('productFormMessage'),'Preencha correctamente o nome, categoria, preço e stock.',true);
+      submit.disabled = false;
+      return;
+    }
+
+    const {data:inserted,error} = await client.from('products')
+      .insert(payload).select('id').single();
 
     if (error) {
-      say(supplierMessage, 'Não foi possível carregar os fornecedores: ' + error.message, true);
+      say($('productFormMessage'),'Não foi possível enviar: '+error.message,true);
+      submit.disabled = false;
       return;
     }
-    if (!data || data.length === 0) {
+
+    const productId = inserted.id;
+    const imageRows = [];
+
+    for (let i=0;i<files.length;i++) {
+      const file = files[i];
+      const extension = file.type === 'image/jpeg' ? 'jpg' :
+        file.type === 'image/png' ? 'png' : 'webp';
+      const path = `${currentSupplier.id}/${productId}/${crypto.randomUUID()}.${extension}`;
+
+      say($('productFormMessage'),`A carregar fotografia ${i+1} de ${files.length}...`);
+
+      const {error:uploadError} = await client.storage
+        .from('produtos-imagens')
+        .upload(path,file,{contentType:file.type,upsert:false});
+
+      if (uploadError) {
+        say($('productFormMessage'),'Produto criado, mas houve erro ao carregar uma fotografia: '+uploadError.message,true);
+        submit.disabled = false;
+        return;
+      }
+
+      const {data:publicData} = client.storage.from('produtos-imagens').getPublicUrl(path);
+      imageRows.push({
+        product_id:productId,
+        supplier_id:currentSupplier.id,
+        image_url:publicData.publicUrl,
+        storage_path:path,
+        sort_order:i
+      });
+    }
+
+    if (imageRows.length) {
+      const {error:imageError} = await client.from('product_images').insert(imageRows);
+      if (imageError) {
+        say($('productFormMessage'),'Produto criado, mas a galeria não foi guardada: '+imageError.message,true);
+        submit.disabled = false;
+        return;
+      }
+      await client.from('products').update({image_url:imageRows[0].image_url}).eq('id',productId);
+    }
+
+    form.reset();
+    $('productImagePreview').innerHTML = '';
+    say($('productFormMessage'),'Produto enviado! Ficou pendente até à aprovação da OCAM.');
+    await loadSupplierProducts(currentSupplier.id);
+    submit.disabled = false;
+  });
+
+  // ADMINISTRAÇÃO
+  const loginBox = $('adminLoginBox');
+  const adminPanel = $('adminPanel');
+  const loginForm = $('adminLoginForm');
+  const loginMessage = $('adminLoginMessage');
+  const supplierMessage = $('supplierMessage');
+  const supplierList = $('supplierList');
+
+  async function loadSuppliers() {
+    say(supplierMessage,'A carregar fornecedores...');
+    const {data,error} = await client.from('suppliers')
+      .select('id,business_name,phone,business_email,nif,address,verification_status,rejection_reason,created_at')
+      .order('created_at',{ascending:false});
+
+    if (error) {
+      say(supplierMessage,'Não foi possível carregar fornecedores: '+error.message,true);
+      return;
+    }
+    if (!data || !data.length) {
       supplierList.innerHTML = '<p>Não existem fornecedores registados.</p>';
-      say(supplierMessage, 'Consulta concluída.');
+      say(supplierMessage,'Consulta concluída.');
       return;
     }
 
     supplierList.innerHTML = data.map(s => {
-      const status = escapeHtml(s.verification_status);
       let actions = '';
       if (s.verification_status === 'pending') {
-        actions = `<button class="btn" data-action="approved" data-id="${s.id}">Aprovar</button>
-                   <button class="btn" style="background:#f5c2c7" data-action="rejected" data-id="${s.id}">Rejeitar</button>`;
+        actions = `<button class="btn" data-action="approved" data-id="${escapeHtml(s.id)}">Aprovar</button>
+          <button class="btn" data-action="rejected" data-id="${escapeHtml(s.id)}" style="background:#f5c2c7">Rejeitar</button>`;
       } else if (s.verification_status === 'approved') {
-        actions = `<button class="btn" style="background:#e7eaf0" data-action="suspended" data-id="${s.id}">Suspender</button>`;
-      } else if (s.verification_status === 'suspended') {
-        actions = `<button class="btn" data-action="approved" data-id="${s.id}">Reactivar</button>`;
-      } else if (s.verification_status === 'rejected') {
-        actions = `<button class="btn" data-action="approved" data-id="${s.id}">Aprovar candidatura</button>`;
+        actions = `<button class="btn" data-action="suspended" data-id="${escapeHtml(s.id)}">Suspender</button>`;
+      } else if (s.verification_status === 'suspended' || s.verification_status === 'rejected') {
+        actions = `<button class="btn" data-action="approved" data-id="${escapeHtml(s.id)}">Reactivar / Aprovar</button>`;
       }
 
       return `<article class="card" style="margin:12px 0">
         <h3>${escapeHtml(s.business_name)}</h3>
-        <p><b>Estado:</b> ${status}</p>
+        <p><b>Estado:</b> ${escapeHtml(s.verification_status)}</p>
         <p><b>Telefone:</b> ${escapeHtml(s.phone || 'Não indicado')}</p>
         <p><b>E-mail:</b> ${escapeHtml(s.business_email || 'Não indicado')}</p>
         <p><b>NIF:</b> ${escapeHtml(s.nif || 'Não indicado')}</p>
         <p><b>Morada:</b> ${escapeHtml(s.address || 'Não indicada')}</p>
-        ${s.rejection_reason ? `<p><b>Motivo da rejeição:</b> ${escapeHtml(s.rejection_reason)}</p>` : ''}
-        <div style="display:flex;gap:8px;flex-wrap:wrap">${actions || '<span>Sem acções disponíveis.</span>'}</div>
+        ${s.rejection_reason ? `<p><b>Motivo:</b> ${escapeHtml(s.rejection_reason)}</p>` : ''}
+        <div>${actions}</div>
       </article>`;
     }).join('');
-    say(supplierMessage, 'Fornecedores carregados: ' + data.length);
+
+    say(supplierMessage,'Fornecedores carregados: '+data.length);
   }
 
-  loginForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    say(loginMessage, 'A validar acesso...');
-    const email = document.getElementById('adminEmail').value.trim();
-    const password = document.getElementById('adminPassword').value;
-    const { data, error } = await client.auth.signInWithPassword({ email, password });
+  async function loadAdminProducts() {
+    const target = $('adminProductList');
+    const msg = $('adminProductMessage');
+    say(msg,'A carregar produtos...');
+
+    const {data,error} = await client.from('products')
+      .select('id,name,price,stock,status,image_url,suppliers(business_name)')
+      .order('created_at',{ascending:false});
+
     if (error) {
-      say(loginMessage, 'Não foi possível iniciar sessão. Verifica os dados de acesso.', true);
+      say(msg,'Não foi possível carregar produtos: '+error.message,true);
       return;
     }
-    await finishPendingSupplierApplication(data.user);
+
+    const rows = data || [];
+    if (!rows.length) {
+      target.innerHTML = '<p class="muted">Ainda não existem produtos submetidos.</p>';
+      say(msg,'Consulta concluída.');
+      return;
+    }
+
+    target.innerHTML = rows.map(p => {
+      let buttons = '';
+      if (p.status === 'pending') {
+        buttons = `<button class="btn" data-product-action="approved" data-product-id="${escapeHtml(p.id)}">Aprovar</button>
+          <button class="btn" data-product-action="rejected" data-product-id="${escapeHtml(p.id)}">Rejeitar</button>`;
+      } else if (p.status === 'approved') {
+        buttons = `<button class="btn" data-product-action="suspended" data-product-id="${escapeHtml(p.id)}">Suspender</button>`;
+      } else {
+        buttons = `<button class="btn" data-product-action="approved" data-product-id="${escapeHtml(p.id)}">Aprovar / Reactivar</button>`;
+      }
+
+      return `<article class="card" style="margin:10px 0">
+        <h4>${escapeHtml(p.name)}</h4>
+        <p>Fornecedor: ${escapeHtml(p.suppliers?.business_name || 'Fornecedor')}</p>
+        <p>Preço: ${Number(p.price).toLocaleString('pt-PT')} Kz · Stock: ${Number(p.stock)}</p>
+        <p><b>Estado:</b> ${escapeHtml(p.status)}</p>
+        <div>${buttons}</div>
+      </article>`;
+    }).join('');
+
+    say(msg,'Produtos encontrados: '+rows.length);
+  }
+
+  async function showAdmin(user) {
+    const {data:profile,error} = await client.from('profiles')
+      .select('full_name,role').eq('id',user.id).single();
+
+    if (error || !profile || profile.role !== 'admin') {
+      await client.auth.signOut();
+      loginBox.style.display = 'block';
+      adminPanel.style.display = 'none';
+      say(loginMessage,'Esta conta não tem permissões de administrador.',true);
+      return;
+    }
+
+    loginBox.style.display = 'none';
+    adminPanel.style.display = 'block';
+    $('adminIdentity').textContent = (profile.full_name || user.email)+' · Administrador';
+    await loadSuppliers();
+    await loadAdminProducts();
+  }
+
+  loginForm.addEventListener('submit',async event => {
+    event.preventDefault();
+    say(loginMessage,'A validar acesso...');
+    const email = $('adminEmail').value.trim();
+    const password = $('adminPassword').value;
+    const {data,error} = await client.auth.signInWithPassword({email,password});
+
+    if (error) {
+      say(loginMessage,'Não foi possível iniciar sessão. Verifique os dados de acesso.',true);
+      return;
+    }
     await showAdmin(data.user);
   });
 
-  supplierList.addEventListener('click', async (event) => {
+  supplierList.addEventListener('click',async event => {
     const button = event.target.closest('button[data-action]');
     if (!button) return;
+
     const status = button.dataset.action;
     const id = button.dataset.id;
     let reason = null;
+
     if (status === 'rejected') {
       reason = prompt('Indica o motivo da rejeição:');
       if (!reason || !reason.trim()) {
-        say(supplierMessage, 'A rejeição precisa de um motivo.', true);
+        say(supplierMessage,'A rejeição precisa de um motivo.',true);
         return;
       }
     }
     if (!confirm('Confirmas esta alteração do fornecedor?')) return;
+
     button.disabled = true;
-    const { error } = await client.rpc('review_supplier', {
-      p_supplier_id: id,
-      p_status: status,
-      p_rejection_reason: reason
+    const {error} = await client.rpc('review_supplier',{
+      p_supplier_id:id,
+      p_status:status,
+      p_rejection_reason:reason
     });
+
     if (error) {
-      say(supplierMessage, 'A operação não foi concluída: ' + error.message, true);
+      say(supplierMessage,'A operação não foi concluída: '+error.message,true);
       button.disabled = false;
       return;
     }
-    say(supplierMessage, 'Estado actualizado com sucesso.');
+    say(supplierMessage,'Estado actualizado com sucesso.');
     await loadSuppliers();
   });
 
-  document.getElementById('adminLogout').addEventListener('click', async () => {
-    await client.auth.signOut();
-    panel.style.display = 'none';
-    loginBox.style.display = 'block';
-    supplierList.innerHTML = '';
-    say(loginMessage, 'Sessão terminada.');
+  $('adminProductList').addEventListener('click',async event => {
+    const button = event.target.closest('button[data-product-action]');
+    if (!button) return;
+    if (!confirm('Confirmas a alteração do estado deste produto?')) return;
+
+    button.disabled = true;
+    const {error} = await client.from('products')
+      .update({status:button.dataset.productAction})
+      .eq('id',button.dataset.productId);
+
+    if (error) {
+      say($('adminProductMessage'),'Não foi possível actualizar: '+error.message,true);
+      button.disabled = false;
+      return;
+    }
+    say($('adminProductMessage'),'Estado do produto actualizado.');
+    await loadAdminProducts();
   });
 
+  $('adminLogout').addEventListener('click',async () => {
+    await client.auth.signOut();
+    adminPanel.style.display = 'none';
+    loginBox.style.display = 'block';
+    supplierList.innerHTML = '';
+    say(loginMessage,'Sessão terminada.');
+  });
+
+  // CARREGAMENTO INICIAL
+  loadPublicProducts();
+
   client.auth.getSession().then(({data}) => {
-    if (data.session) showAdmin(data.session.user);
+    if (data.session) {
+      const user = data.session.user;
+      client.from('profiles').select('role').eq('id',user.id).maybeSingle()
+        .then(({data:profile}) => {
+          if (profile?.role === 'admin') showAdmin(user);
+          else if (profile?.role === 'customer') showSupplierPortal(user);
+        });
+    }
   });
 })();
 </script>
 
-<!-- Carrinho de compras OCAM MARKET -->
 <script>
-(function () {
+/* ==========================================
+   CARRINHO DE COMPRAS — OCAM MARKET
+========================================== */
+(() => {
   const CART_KEY = 'ocam_market_cart_v1';
   const WHATSAPP = '244945887548';
-  let cart = [];
 
+  let cart = [];
   try {
     cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
     if (!Array.isArray(cart)) cart = [];
-  } catch (_) {
+  } catch {
     cart = [];
   }
 
-  const money = n => Number(n || 0).toLocaleString('pt-PT') + ' Kz';
-  const save = () => localStorage.setItem(CART_KEY, JSON.stringify(cart));
-  const safe = value => String(value ?? '').replace(/[&<>"']/g, c => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[c]));
+  const saveCart = () => {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    updateCartCount();
+  };
 
-  const style = document.createElement('style');
-  style.textContent = `
-    #ocamCartButton{position:fixed;right:16px;bottom:82px;z-index:9998;border:0;border-radius:30px;padding:14px 19px;background:#d6ad55;color:#111827;font-weight:800;box-shadow:0 5px 20px #0003}
-    #ocamCartPanel{display:none;position:fixed;inset:0;z-index:9999;background:#0008;align-items:center;justify-content:center;padding:12px}
-    #ocamCartBox{background:white;color:#172033;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px;padding:20px}
-    #ocamCartBox input,#ocamCartBox select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccd6e5;border-radius:8px}
-    .ocamCartLine{border-bottom:1px solid #e5eaf1;padding:12px 0}
-    .ocamCartLine button{padding:5px 10px;margin:4px;border:1px solid #ccd6e5;border-radius:6px;background:#f3f5f8}
-    .ocamCartAction{border:0;border-radius:8px;padding:12px 16px;background:#d6ad55;color:#111827;font-weight:800;margin:5px 4px 5px 0}
+  const money = value =>
+    Number(value || 0).toLocaleString('pt-PT') + ' Kz';
+
+  const styles = document.createElement('style');
+  styles.textContent = `
+    #ocamCartButton {
+      position:fixed;right:18px;bottom:82px;z-index:9998;
+      border:0;border-radius:30px;padding:13px 18px;
+      background:#ffc400;color:#071d49;font-weight:800;
+      box-shadow:0 5px 20px #0003;cursor:pointer;
+    }
+    #ocamCartCount {
+      display:inline-block;background:#071d49;color:white;
+      border-radius:20px;padding:2px 7px;margin-left:5px;
+    }
+    #ocamCartOverlay {
+      display:none;position:fixed;inset:0;z-index:9999;
+      background:#0009;align-items:center;justify-content:center;
+      padding:14px;
+    }
+    #ocamCartBox {
+      background:white;color:#10234a;width:100%;max-width:560px;
+      max-height:92vh;overflow:auto;border-radius:16px;padding:20px;
+    }
+    #ocamCartBox input,#ocamCartBox select {
+      width:100%;padding:12px;margin:6px 0 12px;
+      border:1px solid #ccd2dc;border-radius:8px;
+      box-sizing:border-box;
+    }
+    .ocam-cart-line {
+      display:flex;justify-content:space-between;gap:10px;
+      border-bottom:1px solid #e5e7eb;padding:12px 0;
+    }
+    .ocam-cart-actions button {
+      border:0;border-radius:6px;padding:5px 9px;
+      margin:2px;cursor:pointer;
+    }
+    .ocam-cart-primary {
+      width:100%;padding:14px;border:0;border-radius:9px;
+      background:#071d49;color:white;font-weight:800;
+      cursor:pointer;margin-top:10px;
+    }
+    .ocam-cart-close {
+      float:right;border:0;background:#eee;border-radius:7px;
+      padding:7px 12px;cursor:pointer;
+    }
   `;
-  document.head.appendChild(style);
+  document.head.appendChild(styles);
 
-  const cartButton = document.createElement('button');
-  cartButton.id = 'ocamCartButton';
-  cartButton.type = 'button';
-  cartButton.textContent = '🛒 Carrinho (0)';
-  document.body.appendChild(cartButton);
+  const button = document.createElement('button');
+  button.id = 'ocamCartButton';
+  button.innerHTML = '🛒 Carrinho <span id="ocamCartCount">0</span>';
+  document.body.appendChild(button);
 
-  const panel = document.createElement('div');
-  panel.id = 'ocamCartPanel';
-  panel.innerHTML = `
+  const overlay = document.createElement('div');
+  overlay.id = 'ocamCartOverlay';
+  overlay.innerHTML = `
     <div id="ocamCartBox">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-        <h2 style="margin:0">O meu carrinho</h2>
-        <button type="button" id="ocamCartClose" class="ocamCartAction">Fechar ✕</button>
-      </div>
+      <button class="ocam-cart-close" id="ocamCartClose">Fechar ✕</button>
+      <h2>O meu carrinho</h2>
       <div id="ocamCartItems"></div>
       <h3 id="ocamCartTotal">Total: 0 Kz</h3>
-      <hr style="border:0;border-top:1px solid #e5eaf1;margin:16px 0">
-      <h3>Dados para a encomenda</h3>
-      <form id="ocamCheckoutForm">
-        <label>Nome completo</label>
-        <input id="ocamCustomerName" required maxlength="100" placeholder="O seu nome">
-        <label>Telefone</label>
-        <input id="ocamCustomerPhone" required maxlength="30" placeholder="+244...">
-        <label>Local de entrega</label>
-        <input id="ocamCustomerAddress" required maxlength="250" placeholder="Bairro, rua e referência">
-        <label>Método de pagamento preferido</label>
-        <select id="ocamPaymentMethod" required>
-          <option value="">Seleccione</option>
-          <option>Transferência bancária — confirmar dados com a OCAM</option>
-          <option>Multicaixa Express — confirmação com a OCAM</option>
-          <option>Pagamento na entrega — sujeito a confirmação</option>
-        </select>
-        <p style="font-size:13px;color:#596579">A encomenda será enviada à OCAM pelo WhatsApp. Preço, disponibilidade, entrega e pagamento serão confirmados antes da conclusão. O envio desta mensagem não significa que o pagamento foi efectuado.</p>
-        <button class="ocamCartAction" type="submit">Enviar encomenda pelo WhatsApp</button>
-      </form>
-    </div>`;
-  document.body.appendChild(panel);
+      <hr>
+      <h3>Dados da encomenda</h3>
+      <label>Nome completo</label>
+      <input id="ocamCustomerName" placeholder="O seu nome">
+      <label>Telefone</label>
+      <input id="ocamCustomerPhone" type="tel" placeholder="Ex.: 923 000 000">
+      <label>Morada de entrega</label>
+      <input id="ocamCustomerAddress" placeholder="Bairro, rua e referência">
+      <label>Método de pagamento pretendido</label>
+      <select id="ocamPayment">
+        <option value="Transferência bancária — confirmar com OCAM">Transferência bancária</option>
+        <option value="Multicaixa Express — confirmar com OCAM">Multicaixa Express</option>
+        <option value="Pagamento na entrega — sujeito a confirmação">Pagamento na entrega</option>
+      </select>
+      <p style="font-size:12px;color:#64748b">
+        O método de pagamento será confirmado pela equipa OCAM.
+        A encomenda só fica confirmada após contacto da nossa equipa.
+      </p>
+      <button class="ocam-cart-primary" id="ocamCheckout">
+        Enviar encomenda pelo WhatsApp
+      </button>
+      <p id="ocamCartMessage" style="font-size:13px"></p>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+
+  const countElement = document.getElementById('ocamCartCount');
+  const itemsElement = document.getElementById('ocamCartItems');
+  const totalElement = document.getElementById('ocamCartTotal');
+  const messageElement = document.getElementById('ocamCartMessage');
+
+  function updateCartCount() {
+    countElement.textContent = cart.reduce(
+      (sum, item) => sum + Number(item.quantity || 0), 0
+    );
+  }
 
   function renderCart() {
-    cartButton.textContent = `🛒 Carrinho (${cart.reduce((sum,item) => sum + item.qty, 0)})`;
-    const items = document.getElementById('ocamCartItems');
-    if (!cart.length) {
-      items.innerHTML = '<p>O carrinho está vazio. Escolha os produtos que pretende comprar.</p>';
-    } else {
-      items.innerHTML = cart.map((item,index) => `
-        <div class="ocamCartLine">
-          <b>${safe(item.name)}</b>
-          <div>${money(item.price)} × ${item.qty}</div>
-          <div>
-            <button type="button" data-cart-action="minus" data-index="${index}">−</button>
-            <button type="button" data-cart-action="plus" data-index="${index}">+</button>
-            <button type="button" data-cart-action="remove" data-index="${index}">Remover</button>
-          </div>
-          <b>Subtotal: ${money(item.price * item.qty)}</b>
-        </div>`).join('');
-    }
-    const total = cart.reduce((sum,item) => sum + item.price * item.qty, 0);
-    document.getElementById('ocamCartTotal').textContent = 'Total: ' + money(total);
-    save();
-  }
+    itemsElement.innerHTML = '';
 
-  function addProduct(button) {
-    const card = button.closest('.card');
-    if (!card) return;
-    const name = card.querySelector('h3')?.textContent.trim();
-    const priceText = card.querySelector('.price')?.textContent || '';
-    const stockText = card.querySelector('.muted')?.textContent || '';
-    const price = Number(priceText.replace(/[^\d,.-]/g,'').replace(/\./g,'').replace(',','.'));
-    const stock = Number(stockText.replace(/[^\d]/g,''));
-    if (!name || !Number.isFinite(price) || price <= 0 || !Number.isFinite(stock) || stock < 1) {
-      alert('Não foi possível identificar o preço ou o stock deste produto. Contacte a OCAM.');
+    if (!cart.length) {
+      itemsElement.innerHTML = '<p>O carrinho está vazio.</p>';
+      totalElement.textContent = 'Total: 0 Kz';
+      updateCartCount();
       return;
     }
-    const existing = cart.find(item => item.name === name);
-    if (existing) {
-      if (existing.qty >= stock) {
-        alert('A quantidade seleccionada já atingiu o stock indicado.');
-        return;
-      }
-      existing.qty++;
-    } else {
-      cart.push({name,price,stock,qty:1});
-    }
-    renderCart();
-    cartButton.textContent = '✓ Adicionado — ' + cart.reduce((sum,item) => sum + item.qty,0) + ' no carrinho';
+
+    let total = 0;
+
+    cart.forEach((item, index) => {
+      const subtotal = Number(item.price || 0) * Number(item.quantity || 0);
+      total += subtotal;
+
+      const line = document.createElement('div');
+      line.className = 'ocam-cart-line';
+
+      const info = document.createElement('div');
+      const name = document.createElement('strong');
+      name.textContent = item.name || 'Produto';
+      const details = document.createElement('div');
+      details.textContent =
+        money(item.price) + ' × ' + item.quantity + ' = ' + money(subtotal);
+      info.append(name, details);
+
+      const actions = document.createElement('div');
+      actions.className = 'ocam-cart-actions';
+
+      const minus = document.createElement('button');
+      minus.textContent = '−';
+      minus.onclick = () => changeQuantity(index, -1);
+
+      const quantity = document.createElement('strong');
+      quantity.textContent = String(item.quantity);
+
+      const plus = document.createElement('button');
+      plus.textContent = '+';
+      plus.onclick = () => changeQuantity(index, 1);
+
+      const remove = document.createElement('button');
+      remove.textContent = '✕';
+      remove.title = 'Remover produto';
+      remove.onclick = () => {
+        cart.splice(index, 1);
+        saveCart();
+        renderCart();
+      };
+
+      actions.append(minus, quantity, plus, remove);
+      line.append(info, actions);
+      itemsElement.appendChild(line);
+    });
+
+    totalElement.textContent = 'Total: ' + money(total);
+    updateCartCount();
   }
 
-  function addButtons() {
-    document.querySelectorAll('#grid .card').forEach(card => {
-      if (card.querySelector('.ocamAddToCart')) return;
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'ocamCartAction ocamAddToCart';
-      button.textContent = 'Adicionar ao carrinho';
-      button.addEventListener('click', () => addProduct(button));
-      card.appendChild(button);
+  function changeQuantity(index, amount) {
+    const item = cart[index];
+    if (!item) return;
+
+    const next = Number(item.quantity || 0) + amount;
+
+    if (next <= 0) {
+      cart.splice(index, 1);
+    } else if (amount > 0 && item.stock != null && next > Number(item.stock)) {
+      messageElement.textContent = 'Quantidade superior ao stock apresentado.';
+      return;
+    } else {
+      item.quantity = next;
+    }
+
+    messageElement.textContent = '';
+    saveCart();
+    renderCart();
+  }
+
+  function addProduct(card) {
+    const id = card.dataset.productId;
+    const nameElement = card.querySelector('h3');
+    const priceElement = card.querySelector('.price');
+
+    if (!id || !nameElement || !priceElement) {
+      alert('Não foi possível identificar este produto.');
+      return;
+    }
+
+    const name = nameElement.textContent.trim();
+    const priceText = priceElement.textContent;
+    const price = Number(
+      priceText.replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.')
+    );
+    const stock = Number(card.dataset.stock || 0);
+
+    if (!Number.isFinite(price) || price <= 0) {
+      alert('Preço inválido para este produto.');
+      return;
+    }
+
+    if (stock <= 0) {
+      alert('Este produto não tem stock disponível.');
+      return;
+    }
+
+    const existing = cart.find(item => item.id === id);
+
+    if (existing) {
+      if (Number(existing.quantity) >= stock) {
+        alert('A quantidade máxima disponível é ' + stock + '.');
+        return;
+      }
+      existing.quantity = Number(existing.quantity) + 1;
+      existing.stock = stock;
+    } else {
+      cart.push({
+        id,
+        name,
+        price,
+        quantity: 1,
+        stock
+      });
+    }
+
+    saveCart();
+    renderCart();
+    messageElement.textContent = 'Produto adicionado ao carrinho.';
+  }
+
+  // Adiciona os botões aos cartões de produtos, inclusive aos carregados depois.
+  function addCartButtons() {
+    document.querySelectorAll('[data-product-id]').forEach(card => {
+      if (card.dataset.cartButtonAdded === 'yes') return;
+      card.dataset.cartButtonAdded = 'yes';
+
+      const addButton = document.createElement('button');
+      addButton.type = 'button';
+      addButton.textContent = 'Adicionar ao carrinho';
+      addButton.style.cssText =
+        'width:100%;padding:11px;margin-top:9px;border:0;border-radius:8px;' +
+        'background:#ffc400;color:#071d49;font-weight:800;cursor:pointer;';
+
+      addButton.addEventListener('click', () => addProduct(card));
+      card.appendChild(addButton);
     });
   }
 
-  cartButton.addEventListener('click', () => {
+  const observer = new MutationObserver(addCartButtons);
+  observer.observe(document.body, { childList: true, subtree: true });
+  addCartButtons();
+
+  button.addEventListener('click', () => {
     renderCart();
-    panel.style.display = 'flex';
-  });
-  document.getElementById('ocamCartClose').addEventListener('click', () => panel.style.display = 'none');
-  panel.addEventListener('click', event => {
-    if (event.target === panel) panel.style.display = 'none';
+    overlay.style.display = 'flex';
   });
 
-  document.getElementById('ocamCartItems').addEventListener('click', event => {
-    const button = event.target.closest('button[data-cart-action]');
-    if (!button) return;
-    const index = Number(button.dataset.index);
-    const item = cart[index];
-    if (!item) return;
-    if (button.dataset.cartAction === 'plus') {
-      if (item.qty < item.stock) item.qty++;
-      else alert('Não existe stock adicional indicado para este produto.');
-    }
-    if (button.dataset.cartAction === 'minus') item.qty--;
-    if (button.dataset.cartAction === 'remove' || item.qty <= 0) cart.splice(index,1);
-    renderCart();
+  document.getElementById('ocamCartClose').addEventListener('click', () => {
+    overlay.style.display = 'none';
   });
 
-  document.getElementById('ocamCheckoutForm').addEventListener('submit', event => {
-    event.preventDefault();
+  overlay.addEventListener('click', event => {
+    if (event.target === overlay) overlay.style.display = 'none';
+  });
+
+  document.getElementById('ocamCheckout').addEventListener('click', () => {
     if (!cart.length) {
-      alert('Adicione pelo menos um produto ao carrinho.');
+      messageElement.textContent = 'Adicione produtos antes de finalizar.';
       return;
     }
-    const name = document.getElementById('ocamCustomerName').value.trim();
-    const phone = document.getElementById('ocamCustomerPhone').value.trim();
-    const address = document.getElementById('ocamCustomerAddress').value.trim();
-    const payment = document.getElementById('ocamPaymentMethod').value;
-    const total = cart.reduce((sum,item) => sum + item.price * item.qty, 0);
-    const lines = cart.map(item => `- ${item.name} | ${item.qty} x ${money(item.price)} = ${money(item.price * item.qty)}`);
-    const message = [
-      'Olá, OCAM MARKET! Quero fazer esta encomenda:',
-      '',
-      ...lines,
-      '',
-      'TOTAL INDICATIVO: ' + money(total),
-      '',
-      'CLIENTE: ' + name,
-      'TELEFONE: ' + phone,
-      'LOCAL DE ENTREGA: ' + address,
-      'PAGAMENTO PREFERIDO: ' + payment,
-      '',
-      'Aguardo confirmação de disponibilidade, preço final, entrega e instruções de pagamento.'
-    ].join('\n');
-    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message), '_blank');
+
+    const customerName =
+      document.getElementById('ocamCustomerName').value.trim();
+    const customerPhone =
+      document.getElementById('ocamCustomerPhone').value.trim();
+    const address =
+      document.getElementById('ocamCustomerAddress').value.trim();
+    const payment =
+      document.getElementById('ocamPayment').value;
+
+    if (!customerName || !customerPhone || !address) {
+      messageElement.textContent =
+        'Preencha o nome, telefone e morada de entrega.';
+      return;
+    }
+
+    const total = cart.reduce(
+      (sum, item) =>
+        sum + Number(item.price || 0) * Number(item.quantity || 0), 0
+    );
+
+    let textMessage = '🛒 *NOVA ENCOMENDA — OCAM MARKET*%0A%0A';
+    textMessage += '*Cliente:* ' + encodeURIComponent(customerName) + '%0A';
+    textMessage += '*Telefone:* ' + encodeURIComponent(customerPhone) + '%0A';
+    textMessage += '*Morada:* ' + encodeURIComponent(address) + '%0A';
+    textMessage += '*Pagamento pretendido:* ' +
+      encodeURIComponent(payment) + '%0A%0A';
+    textMessage += '*Produtos:*%0A';
+
+    cart.forEach(item => {
+      textMessage +=
+        '• ' + encodeURIComponent(item.name) +
+        ' — ' + item.quantity + ' × ' +
+        encodeURIComponent(money(item.price)) + '%0A';
+    });
+
+    textMessage += '%0A*Total estimado:* ' + encodeURIComponent(money(total));
+    textMessage += '%0A%0A_Aguardo confirmação da OCAM._';
+
+    const url = 'https://wa.me/' + WHATSAPP + '?text=' + textMessage;
+    window.open(url, '_blank');
+
+    messageElement.textContent =
+      'A mensagem foi preparada. Envie-a no WhatsApp para solicitar a confirmação da encomenda.';
   });
 
-  const grid = document.getElementById('grid');
-  if (grid) {
-    new MutationObserver(addButtons).observe(grid,{childList:true,subtree:true});
-    addButtons();
-  }
+  saveCart();
   renderCart();
 })();
 </script>
 
 <script>
-  // Registo PWA: mantém a navegação online como prioridade e não guarda dados privados.
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('PWA:', err)));
-  }
-  let ocamInstallPrompt = null;
+/* ==========================================
+   INSTALAÇÃO PWA — OCAM MARKET
+========================================== */
+(() => {
+  let deferredPrompt = null;
   const installButton = document.getElementById('installApp');
-  window.addEventListener('beforeinstallprompt', (event) => {
-    event.preventDefault();
-    ocamInstallPrompt = event;
-    if (installButton) installButton.style.display = 'inline-block';
-  });
-  installButton?.addEventListener('click', async () => {
-    if (!ocamInstallPrompt) {
-      alert('No iPhone: abra este site no Safari, toque em Partilhar e escolha “Adicionar ao ecrã principal”.');
-      return;
-    }
-    ocamInstallPrompt.prompt();
-    await ocamInstallPrompt.userChoice;
-    ocamInstallPrompt = null;
-    installButton.style.display = 'none';
-  });
-  if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone && installButton) {
-    installButton.style.display = 'inline-block';
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./service-worker.js')
+        .catch(error => console.log('Service Worker:', error));
+    });
   }
+
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    deferredPrompt = event;
+
+    if (installButton) {
+      installButton.hidden = false;
+      installButton.style.display = 'inline-block';
+    }
+  });
+
+  if (installButton) {
+    installButton.addEventListener('click', async () => {
+      if (!deferredPrompt) {
+        alert(
+          'Para instalar, abra o menu do navegador e escolha "Adicionar ao ecrã inicial".'
+        );
+        return;
+      }
+
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installButton.hidden = true;
+    });
+  }
+
+  window.addEventListener('appinstalled', () => {
+    if (installButton) installButton.hidden = true;
+  });
+})();
 </script>
+
 </body>
 </html>
