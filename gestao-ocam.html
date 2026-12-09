@@ -414,7 +414,7 @@ body>main{padding-top:24px}
       say(supplierSignupMessage, 'As palavras-passe não coincidem.', true);
       return;
     }
-    if (nif && !/^\\d{9}$/.test(nif)) {
+    if (nif && !/^\d{9}$/.test(nif)) {
       say(supplierSignupMessage, 'O NIF deve conter exactamente 9 dígitos.', true);
       return;
     }
