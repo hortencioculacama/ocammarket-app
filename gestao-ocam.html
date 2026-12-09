@@ -113,6 +113,15 @@ body>main{padding-top:24px}
     <p id="adminLoginMessage" role="status" aria-live="polite"></p>
   </div>
   <div class="panel" id="adminPanel" style="display:none">
+<div id="adminDashboard" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0">
+  <div class="card"><p class="muted">Total de fornecedores</p><h2 id="dashSuppliers">0</h2></div>
+  <div class="card"><p class="muted">Fornecedores aprovados</p><h2 id="dashApprovedSuppliers">0</h2></div>
+  <div class="card"><p class="muted">Fornecedores pendentes</p><h2 id="dashPendingSuppliers">0</h2></div>
+  <div class="card"><p class="muted">Total de produtos</p><h2 id="dashProducts">0</h2></div>
+  <div class="card"><p class="muted">Produtos aprovados</p><h2 id="dashApprovedProducts">0</h2></div>
+  <div class="card"><p class="muted">Produtos pendentes</p><h2 id="dashPendingProducts">0</h2></div>
+</div>
+
     <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
       <div><h3 style="margin-bottom:4px">Painel de fornecedores</h3><p id="adminIdentity" class="muted"></p></div>
       <button class="btn" id="adminLogout" type="button">Terminar sessão</button>
@@ -499,7 +508,35 @@ body>main{padding-top:24px}
     }[c]));
   }
 
-  async function showAdmin(user) {
+  async function showAdmin(user) {:async function refreshAdminDashboard() {
+  const { data: suppliers, error: suppliersError } = await client
+    .from('suppliers')
+    .select('verification_status');
+
+  const { data: products, error: productsError } = await client
+    .from('products')
+    .select('status');
+
+  if (suppliersError || productsError) {
+    console.error('Erro ao actualizar indicadores do painel.');
+    return;
+  }
+
+  const supplierRows = suppliers || [];
+  const productRows = products || [];
+
+  document.getElementById('dashSuppliers').textContent = supplierRows.length;
+  document.getElementById('dashApprovedSuppliers').textContent =
+    supplierRows.filter(s => s.verification_status === 'approved').length;
+  document.getElementById('dashPendingSuppliers').textContent =
+    supplierRows.filter(s => s.verification_status === 'pending').length;
+
+  document.getElementById('dashProducts').textContent = productRows.length;
+  document.getElementById('dashApprovedProducts').textContent =
+    productRows.filter(p => p.status === 'approved').length;
+  document.getElementById('dashPendingProducts').textContent =
+    productRows.filter(p => p.status === 'pending').length;
+}
     const { data: profile, error } = await client
       .from('profiles').select('full_name, role').eq('id', user.id).single();
 
@@ -516,8 +553,11 @@ body>main{padding-top:24px}
     document.getElementById('adminIdentity').textContent =
       (profile.full_name || user.email) + ' · Administrador';
     await loadSuppliers();
+                                  await refreshAdminDashboard();
     await loadAdminProducts();
-  }
+                                  await refreshAdminDashboard();
+                                  
+  }await refreshAdminDashboard();
 
   async function loadSuppliers() {
     say(supplierMessage, 'A carregar fornecedores...');
